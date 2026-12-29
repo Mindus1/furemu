@@ -70,9 +70,11 @@ gh api -X PUT $repo/private-vulnerability-reporting
 gh api -X PUT $repo/vulnerability-alerts
 gh api -X PUT $repo/automated-security-fixes
 gh api -X PATCH $repo/code-scanning/default-setup -f state=configured
+echo '{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}' |
+  gh api -X PATCH $repo --input -
 ```
 
-Then look under **Settings → Advanced Security** that all of it is on, secret scanning with push protection as well.
+A private repository becomes public with `gh repo edit Mindus1/kirinuki --visibility public --accept-visibility-change-consequences`. Before that, look for private names, paths and keys in all of its history, in its pull requests and in the logs of its workflows, because all of them become public, too.
 
 - [ ] Open a pull request with a wrong title and see that it is refused. Then give it a right one and merge it.
 - [ ] See that Release Please has opened **chore(main): release 0.1.0**.
