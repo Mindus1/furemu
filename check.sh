@@ -9,9 +9,8 @@ for python in python3 python; do "$python" -c "" 2> /dev/null && break; done
 
 "$python" tools/links.py
 "$python" tools/accent.py --check
-for chapter in $(grep -oE '(design|engineering)/[a-z-]+\.md' starter/docs/furemu.md); do
-  [ -f "docs/$chapter" ] || { echo "starter/docs/furemu.md: $chapter doesn't exist" >&2; exit 1; }
-done
+# Every chapter that the short version names is there.
+(cd docs && grep -oE '(design|engineering)/[a-z-]+\.md' ../starter/docs/furemu.md | xargs ls > /dev/null)
 cmp .github/workflows/pull-request.yml starter/.github/workflows/pull-request.yml
 cmp .githooks/pre-push starter/.githooks/pre-push
 [ "${1:-}" != quick ] || exit 0
