@@ -31,7 +31,7 @@ cargo run
 - [ ] **Icon.** Draw `assets/icon.svg` and `assets/icon-small.svg` as [icons](design/icons.md#the-icon-of-an-app) says, then `python tools/icons.py ../Kirinuki/assets` from Furēmu.
 - [ ] **Name with diacritics**, if it has any: the title and the name in the title bar (`src/window/mod.rs`), the README, `Name=` in the `.desktop` file, `AppName` of the installer. IDs, folders and files stay plain.
 - [ ] **`docs/spec.md`**: what the app does, in rules that can be checked.
-- [ ] **`CLAUDE.md`**: the first sentence and the three promises, in the words of this app.
+- [ ] **`CLAUDE.md`**: the first sentence and the three promises, in the words of this app. What all apps share is in `docs/furemu.md` and stays as it is.
 - [ ] **`README.md`**, **`SECURITY.md`**, the comments in the `.desktop` file.
 - [ ] **The work**: `src/core/lines.rs` is an example. Replace it, and keep how it reports its progress and is cancelled.
 - [ ] **The pages** in `src/window/`. Keep `parts.rs`, `note.rs`, `session.rs`, `job_bar.rs`, `settings.rs` and `gallery.rs`.
@@ -70,9 +70,11 @@ gh api -X PUT $repo/private-vulnerability-reporting
 gh api -X PUT $repo/vulnerability-alerts
 gh api -X PUT $repo/automated-security-fixes
 gh api -X PATCH $repo/code-scanning/default-setup -f state=configured
+echo '{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}' |
+  gh api -X PATCH $repo --input -
 ```
 
-Then look under **Settings → Advanced Security** that all of it is on, secret scanning with push protection as well.
+A private repository becomes public with `gh repo edit Mindus1/kirinuki --visibility public --accept-visibility-change-consequences`. Before that, look for private names, paths and keys in all of its history, in its pull requests and in the logs of its workflows, because all of them become public, too.
 
 - [ ] Open a pull request with a wrong title and see that it is refused. Then give it a right one and merge it.
 - [ ] See that Release Please has opened **chore(main): release 0.1.0**.

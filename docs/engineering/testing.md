@@ -71,6 +71,8 @@ printf 'wait 500\nclick label:Settings\nwait 300\nscreenshot settings.png\nquit\
 
 `HINAGATA_HOME` gives it settings of its own, `HINAGATA_FILES` files that are on the list already. The feature is never part of a release.
 
+A debug build has the page with all pieces in its sidebar. For the pictures of a README, `cargo build --features driver --config 'profile.dev.package.hinagata.debug-assertions=false'` leaves it out.
+
 ## Coverage
 
 At least **85 %** of the lines, checked in CI on Linux with `./check.sh coverage`. A core that handles the only copy of somebody's work gets 95.

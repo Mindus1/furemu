@@ -6,7 +6,7 @@
 |---|---|
 | First start, a small tool | 980 × 680 |
 | First start, a library or a workspace | 1280 × 820 |
-| Smallest | 880 × 560 |
+| Smallest | 880 × 560, times the text size of the system, but never larger than the screen |
 
 - The window opens in the middle of the screen. Its title is the name of the app and nothing else.
 - Everything works in the smallest window. A test opens every page in it, in every language, and fails if something is cut off.
@@ -32,7 +32,7 @@
 
 - The pages are at the top, in the order of the work: what comes first stands first. Three to seven are right.
 - Each has an icon and one or two words. The words are nouns or verbs, but the same kind in the whole sidebar.
-- A row is chosen by the tint of the accent behind it. Under the pointer it gets a neutral ground.
+- A row is chosen by the tint of the accent behind it and by words in medium weight. Under the pointer the kit gives it the same tint, a little paler.
 - A count stands at the end of a row if somebody decides by it.
 - Settings are at the foot, in every app. An available update and background work stand right above.
 - An app with a single page has no sidebar. The sheet then has no round corner, and Settings is an icon in the title bar.
@@ -53,7 +53,7 @@ It has the same place and height on every page, so nothing jumps from one to the
 
 - The title is the word from the sidebar.
 - Beside it, small and quiet, how much there is.
-- At the end what can be done with all of it, and the search as the last thing. In a narrow window these buttons become icons.
+- At the end what can be done with all of it, and the search as the last thing. In a narrow window these buttons become icons, except the one that adds something. If large text leaves no room even then, they stand below the title.
 - The main button isn't in the head. It stands at the lower right, after everything it depends on.
 
 ### Four kinds of pages

@@ -20,6 +20,8 @@ pub enum Event {
     Say(Said),
     /// The files of the job and their lines.
     Counted(Vec<(PathBuf, Result<u64>)>),
+    /// The job is over, however it went.
+    Ended,
 }
 
 /// The running or the last job.
@@ -109,6 +111,7 @@ impl Session {
             }
             Err(error) => Err(error),
         });
+        cx.emit(Event::Ended);
         cx.notify();
     }
 

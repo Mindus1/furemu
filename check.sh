@@ -9,6 +9,8 @@ for python in python3 python; do "$python" -c "" 2> /dev/null && break; done
 
 "$python" tools/links.py
 "$python" tools/accent.py --check
+# Every chapter that the short version names is there.
+(cd docs && grep -oE '(design|engineering)/[a-z-]+\.md' ../starter/docs/furemu.md | xargs ls > /dev/null)
 cmp .github/workflows/pull-request.yml starter/.github/workflows/pull-request.yml
 cmp .githooks/pre-push starter/.githooks/pre-push
 [ "${1:-}" != quick ] || exit 0
@@ -17,7 +19,7 @@ cmp .githooks/pre-push starter/.githooks/pre-push
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 "$python" tools/new-app.py Probe '#B83280' "$work/Probe" 'Tries out the starter'
-if grep -rniE 'hinagata|@FUREMU@' "$work/Probe" --exclude-dir=.git; then
+if grep -rni 'hinagata' "$work/Probe" --exclude-dir=.git; then
   echo "The starter's name is left in there." >&2
   exit 1
 fi

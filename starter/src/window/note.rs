@@ -8,7 +8,7 @@ use gpui_kit::component::button::Button;
 use gpui_kit::component::live_region::LiveRegion;
 use gpui_kit::component::{ActiveTheme as _, h_flex};
 use gpui_kit::prelude::*;
-use gpui_kit::{App, Context, FocusHandle, SharedString, Task, Window, deferred, div, px};
+use gpui_kit::{App, Context, FocusHandle, Rems, SharedString, Task, Window, deferred, div, px};
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -21,6 +21,8 @@ const FOR_A_LETTER: Duration = Duration::from_millis(80);
 const AGAIN: Duration = Duration::from_secs(1);
 /// How far it rises when it comes.
 const RISE: f32 = 8.;
+/// It floats above the foot of a page, never on its main button.
+const ABOVE: Rems = size(72.);
 
 type Undo = Rc<dyn Fn(&mut App)>;
 
@@ -38,6 +40,12 @@ pub(super) struct Note {
     is_pointed: bool,
     focus: FocusHandle,
     _waiting: Task<()>,
+}
+
+impl Note {
+    pub(super) fn has_undo(&self) -> bool {
+        self.said.undo.is_some()
+    }
 }
 
 impl Shell {
@@ -66,8 +74,8 @@ impl Shell {
         cx.notify();
     }
 
-    fn let_note_go(&mut self, cx: &mut Context<Self>) {
-        let Some(note) = &mut self.note else { return };
+    pub(super) fn let_note_go(&mut self, cx: &mut Context<Self>) {
+        let Some(note) = self.note.as_mut().filter(|note| !note.is_going) else { return };
         note.is_going = true;
         let (number, leaves) = (note.number, Motion::Leave.duration(cx));
         cx.spawn(async move |this, cx| {
@@ -101,9 +109,10 @@ impl Shell {
             .transition(Transition::new(motion.duration(cx)))
             .sample(window, cx)
             .progress;
+        let texts = self.session.read(cx).texts();
         let undo = note.said.undo.as_ref().map(|_| {
-            let undo = Button::new("undo").outline().icon(IconName::Undo2).label(self.session.read(cx).texts().undo);
-            undo.flex_none().tooltip("Ctrl+Z").on_click(cx.listener(|this, _, _, cx| this.take_back(cx)))
+            let undo = Button::new("undo").outline().icon(IconName::Undo2).label(texts.undo);
+            undo.flex_none().tooltip(texts.undo_key).on_click(cx.listener(|this, _, _, cx| this.take_back(cx)))
         });
         let sheet = h_flex()
             .id("note")
@@ -126,7 +135,7 @@ impl Shell {
             // A screen reader says it without going there.
             .child(LiveRegion::new(("said", note.number), note.said.text.clone()).min_w_0())
             .children(undo);
-        let place = div().absolute().left_0().right_0().bottom(px(24. - RISE * (1. - seen))).flex().justify_center().px_4();
+        let place = div().absolute().left_0().right_0().bottom(ABOVE).mb(px(-RISE * (1. - seen))).flex().justify_center().px_4();
         Some(deferred(place.child(sheet)))
     }
 }

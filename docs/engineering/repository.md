@@ -17,6 +17,7 @@ Every repository has the same files in the same places. Whoever knows one finds 
   version.sh                prints the version
 assets/                     the icon and what is made from it
 docs/spec.md                what the app does
+docs/furemu.md              the rules that all apps share, copied from Furēmu
 linux/  windows/  (mac/)    a build and a check script each, and what they need
 src/                        see "Code"
 themes/<app>.json           every color
@@ -49,7 +50,8 @@ Each has one job and one kind of reader. The same thing never stands in two of t
 |---|---|---|
 | `README.md` | whoever finds the app | what it does in the first sentence, a picture, how to install it, how to use it. One to two pages. |
 | `docs/spec.md` | whoever builds it | what the app does, in rules that can be checked. Not how. |
-| `CLAUDE.md` | agents and new hands | the rules, commands and places that aren't obvious from the code |
+| `CLAUDE.md` | agents and new hands | what is only true for this app and isn't obvious from the code |
+| `docs/furemu.md` | the same | the rules that all apps share, a copy that is never changed in the app |
 | `CONTRIBUTING.md` | whoever wants to change something | how to build it, how a change gets in |
 | `SECURITY.md` | whoever finds a hole | where to report it, what the app does with data |
 | `THIRD-PARTY.md` | the law | whose code is in the program, with the licenses |

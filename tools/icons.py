@@ -34,9 +34,18 @@ def png(svg, size, folder):
     style = "margin:0;overflow:hidden;background:transparent"
     source = svg.read_text("utf-8").replace("<svg ", f'<svg width="{size}" height="{size}" style="display:block" ', 1)
     page.write_text(f'<!doctype html><meta charset="utf-8"><body style="{style}">{source}', "utf-8")
-    options = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1"]
-    options += ["--default-background-color=00000000", f"--user-data-dir={folder / 'profile'}", f"--window-size={size},{size}"]
-    subprocess.run([browser(), *options, f"--screenshot={picture}", page.as_uri()], check=True, capture_output=True, timeout=60)
+    options = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--no-first-run"]
+    options += ["--disable-background-networking", "--disable-component-update", "--disable-extensions"]
+    options += ["--default-background-color=00000000", f"--window-size={size},{size}", f"--screenshot={picture}"]
+    # Now and then a browser hangs while it sets up a new profile, so it gets another one.
+    for attempt in range(3):
+        command = [browser(), *options, f"--user-data-dir={folder / f'profile-{attempt}'}", page.as_uri()]
+        try:
+            subprocess.run(command, check=True, capture_output=True, timeout=30)
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                raise
     data = picture.read_bytes()
     assert struct.unpack(">II", data[16:24]) == (size, size), f"{size} pixels came out as {struct.unpack('>II', data[16:24])}"
     return data

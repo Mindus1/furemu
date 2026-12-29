@@ -64,9 +64,12 @@ pub fn page_head(name: impl Into<SharedString>, about: impl Into<SharedString>, 
     h_flex().flex_none().min_h(size(32.)).gap_4().child(start).child(tools)
 }
 
+/// The group that every page is, for what shows inside of it that something is held over the page.
+const PAGE: &str = "page";
+
 /// The space that every page has around it, and between its parts.
 pub fn page() -> Div {
-    v_flex().size_full().p_6().gap_4()
+    v_flex().group(PAGE).size_full().p_6().gap_4()
 }
 
 pub fn heading(text: impl Into<SharedString>) -> Stateful<Div> {
@@ -160,7 +163,10 @@ pub fn drop_zone(what: &'static str, hint: &'static str, button: Button, cx: &Ap
         .border_dashed()
         .border_color(cx.theme().input)
         .rounded(cx.theme().radius_lg)
-        .drag_over::<ExternalPaths>(move |style, _, _, _| style.border_color(accent))
+        // The whole page takes files, so the edge shows it wherever they are. Without a group of its own, GPUI wouldn't look at what is
+        // held over this.
+        .group("drop-zone")
+        .group_drag_over::<ExternalPaths>(PAGE, move |style| style.border_color(accent))
         .child(Icon::new(IconName::FolderInput).size(size(24.)).text_color(cx.theme().muted_foreground))
         .child(words)
         .child(button)
@@ -173,13 +179,18 @@ pub fn icon_button(id: impl Into<ElementId>, icon: IconName, label: impl Into<Sh
 }
 
 /// How red the ground of a button that takes something away gets under the pointer, and while it is pressed.
-const RED: [f32; 2] = [0.12, 0.16];
+const RED: [f32; 2] = [0.1, 0.14];
 
 /// Red, but quiet: for what takes something away. The word on it says what happens, the color only helps. Filled red, the
 /// `danger` of the kit, is for the main button of a dialog about something that nobody can take back.
 pub fn removing(button: Button, cx: &App) -> Button {
     let red = cx.theme().danger;
     button.custom(ButtonCustomVariant::new(cx).foreground(red).hover(red.opacity(RED[0])).active(red.opacity(RED[1])))
+}
+
+/// What lies behind something that is chosen. The kit's `accent` is what lies under the pointer, see `load_theme`.
+pub fn chosen_ground(cx: &App) -> Hsla {
+    cx.theme().sidebar_accent
 }
 
 /// One of a few values, all in sight. Four at most, more go into a select.
@@ -189,8 +200,12 @@ pub fn segments(
     options: impl IntoIterator<Item = &'static str>,
     chosen: usize,
     choose: impl Fn(usize, &mut Window, &mut App) + 'static,
+    cx: &App,
 ) -> ToggleGroup {
-    let toggle = |(index, option)| Toggle::new((id, index)).label(option).checked(index == chosen);
+    let toggle = |(index, option)| {
+        let is_chosen = index == chosen;
+        Toggle::new((id, index)).label(option).checked(is_chosen).when(is_chosen, |this| this.bg(chosen_ground(cx)))
+    };
     ToggleGroup::new(id)
         .segmented()
         .single()
@@ -251,14 +266,16 @@ mod tests {
                     ("card", t.group_box),
                     ("popover", t.popover),
                     ("muted", t.muted),
-                    ("chosen", t.accent),
-                    ("chosen page", t.sidebar_accent),
+                    ("what is under the pointer", t.accent),
+                    ("chosen", chosen_ground(cx)),
                 ] {
                     pairs.push((format!("text on {name}"), t.foreground, ground, TEXT));
                     pairs.push((format!("quiet text on {name}"), t.muted_foreground, ground, TEXT));
                     pairs.push((format!("ring on {name}"), t.ring, ground, SHAPE));
                 }
-                for (name, ground) in [("page", t.background), ("frame", t.sidebar), ("card", t.group_box), ("popover", t.popover)] {
+                for (name, ground) in
+                    [("page", t.background), ("frame", t.sidebar), ("card", t.group_box), ("popover", t.popover), ("muted", t.muted)]
+                {
                     pairs.push((format!("link on {name}"), t.link, ground, TEXT));
                     for tone in [Tone::Good, Tone::Warning, Tone::Bad] {
                         pairs.push((format!("{tone:?} on {name}"), tone.color(cx), ground, TEXT));

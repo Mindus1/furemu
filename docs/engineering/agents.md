@@ -2,27 +2,33 @@
 
 Much of the code is written by AI. That works as long as the rules stand where an agent reads them, and as long as a machine or a person checks what comes out.
 
-## CLAUDE.md
+## CLAUDE.md and docs/furemu.md
 
-It is read at the beginning of every session, so every line costs attention. It has what an agent would get wrong without it, and nothing else.
+Both are read at the beginning of every session, so every line costs attention. They have what an agent would get wrong without them, and nothing else.
 
-The order in the starter:
+| File | Has | Changed |
+|---|---|---|
+| `docs/furemu.md` | what all apps share: which chapter to read when, skills, commands, and the rules that are broken most often | only in Furēmu, then copied |
+| `CLAUDE.md` | what is only true for this app | in the app |
+
+`CLAUDE.md` loads the other one with the line `@docs/furemu.md`. The copy lies in the repository because Claude Code loads a file from outside of it only after somebody has allowed that in a terminal, and says nothing if it doesn't. A copy is also there in a worktree and on another computer.
+
+The order of `CLAUDE.md` in the starter:
 
 1. What the app is, in two sentences, and where the spec is.
-2. Which version of Furēmu it follows.
+2. That it follows Furēmu, and `@docs/furemu.md`.
 3. **Rules before everything else**: the promises about files, trust and secrets.
-4. Skills that have to be there.
-5. Commands.
-6. Where things are and how code is written, as far as the code doesn't show it.
-7. Design rules that are broken most often.
-8. Branches, commits, releases, and what needs the user's word.
-9. How to work with the user.
+4. Where things are, as far as the code doesn't show it.
+5. Commands and checks that only this app has.
+6. Where it differs from Furēmu, and why.
 
-- Up to about 150 lines. What is longer goes into `docs/` and gets a link.
+- Nothing from `docs/furemu.md` or a chapter stands in it again. Two copies sooner or later say two things.
+- Up to about 80 lines. What is longer goes into `docs/` and gets a link.
 - A rule has its reason if that isn't obvious. An agent that knows why also gets the case right that the rule doesn't name.
 - When an agent makes the same mistake twice, the rule is missing or unclear. Fix the file, not only the mistake.
 - What a tool can check isn't a rule for the file but for CI.
-- If other agents than Claude work on it, the file is called `AGENTS.md`, and `CLAUDE.md` has one line: `@AGENTS.md`.
+- If other agents than Claude work on it, the file is called `AGENTS.md`. Most of them don't load what stands behind an `@`, so a sentence tells them to read `docs/furemu.md` first. Older versions of Claude Code need a `CLAUDE.md` beside it with one line: `@AGENTS.md`.
+- An app that is older than Furēmu, or no desktop app, has the same copy. Its own guide says which parts don't hold there and what counts instead.
 
 ## Skills
 

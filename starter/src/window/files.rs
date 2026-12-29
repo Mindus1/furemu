@@ -72,13 +72,18 @@ impl FilesPage {
         if self.is_locked(cx) {
             return;
         }
-        let before = self.files.clone();
+        let gone: Vec<_> = self.files.iter().cloned().enumerate().filter(|(_, file)| !keeps(file)).collect();
         self.files.retain(keeps);
-        let removed = before.len() - self.files.len();
+        let removed = gone.len();
         let this = cx.weak_entity();
         let undo = Rc::new(move |cx: &mut gpui_kit::App| {
             let _ = this.update(cx, |this, cx| {
-                this.files = before.clone();
+                // Back to where they were. What was added meanwhile stays.
+                for (index, file) in &gone {
+                    if !this.files.iter().any(|other| other.path == file.path) {
+                        this.files.insert((*index).min(this.files.len()), file.clone());
+                    }
+                }
                 cx.notify();
             });
         });

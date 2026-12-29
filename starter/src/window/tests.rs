@@ -8,6 +8,11 @@ use gpui_kit::test::{TestQueryExt as _, TestWindowExt as _};
 use gpui_kit::{ElementId, TestAppContext, WindowHandle};
 use std::path::PathBuf;
 
+thread_local! {
+    /// The setting of this computer must not decide whether a test passes.
+    pub static TEXT_SCALE: std::cell::Cell<f32> = const { std::cell::Cell::new(1.) };
+}
+
 struct Opened {
     window: WindowHandle<Root>,
     shell: Entity<Shell>,
@@ -57,6 +62,10 @@ impl Opened {
         })
     }
 
+    fn paths(&self, cx: &mut TestAppContext) -> Vec<PathBuf> {
+        self.shell.read_with(cx, |shell, cx| shell.files.read(cx).files.iter().map(|file| file.path.clone()).collect())
+    }
+
     /// Whether the job is over, after waiting for that.
     fn finish_job(&self, cx: &mut TestAppContext) {
         for _ in 0..200 {
@@ -96,6 +105,54 @@ fn what_was_removed_comes_back(cx: &mut TestAppContext) {
 }
 
 #[gpui_kit::test]
+fn undo_keeps_what_came_meanwhile(cx: &mut TestAppContext) {
+    let app = open("undo-meanwhile", FIRST_SIZE, cx);
+    let [a, b, c] = ["a.txt", "b.txt", "c.txt"].map(|name| app.folder.write(name, ""));
+    app.add(vec![a.clone(), b.clone()], cx);
+    app.click(("remove", 0usize), cx);
+    app.add(vec![c.clone()], cx);
+    app.click("undo", cx);
+    assert_eq!(app.paths(cx), [a, b, c], "and what was removed is where it was");
+}
+
+#[gpui_kit::test]
+fn a_list_that_is_worked_through_stays_as_it_is(cx: &mut TestAppContext) {
+    let app = open("undo-job", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", ""), app.folder.write("b.txt", "")], cx);
+    app.click(("remove", 0usize), cx);
+    app.shell.update(cx, |shell, cx| {
+        shell.files.clone().update(cx, |files, cx| files.start(cx));
+    });
+    cx.run_until_parked();
+    assert_eq!(app.shell.read_with(cx, |shell, _| shell.said()), None, "a job closes the way back");
+}
+
+#[gpui_kit::test]
+fn keys_go_on_working_when_the_button_with_the_focus_is_gone(cx: &mut TestAppContext) {
+    let app = open("lost-focus", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", "")], cx);
+    let press = |key: &str, cx: &mut TestAppContext| {
+        cx.update_window(app.window.into(), |_, window, cx| {
+            window.render_frame(cx);
+            window.press(key, cx);
+            window.render_frame(cx);
+        })
+        .unwrap();
+        cx.run_until_parked();
+    };
+    for _ in 0..20 {
+        press("tab", cx);
+        if cx.update_window(app.window.into(), |_, window, _| window.find("remove-all").focused() == Some(true)).unwrap() {
+            break;
+        }
+    }
+    press("enter", cx);
+    assert_eq!(app.paths(cx).len(), 0);
+    press("ctrl-z", cx);
+    assert_eq!(app.paths(cx).len(), 1);
+}
+
+#[gpui_kit::test]
 fn a_note_goes_by_itself_and_its_undo_with_it(cx: &mut TestAppContext) {
     let app = open("note", FIRST_SIZE, cx);
     app.add(vec![app.folder.write("a.txt", "")], cx);
@@ -122,10 +179,43 @@ fn settings_count_at_once(cx: &mut TestAppContext) {
     });
 }
 
-/// Every page, in the smallest window and in every language. A new page belongs in here.
+#[gpui_kit::test]
+fn closing_the_window_during_a_job_asks(cx: &mut TestAppContext) {
+    let app = open("quit", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", "one")], cx);
+    let may_close = |cx: &mut TestAppContext| {
+        cx.update_window(app.window.into(), |_, window, cx| app.shell.update(cx, |shell, cx| shell.may_close(window, cx))).unwrap()
+    };
+    assert!(may_close(cx), "nothing would be lost");
+    cx.update_window(app.window.into(), |_, window, cx| {
+        window.render_frame(cx);
+        window.click("start", cx);
+        app.shell.update(cx, |shell, cx| {
+            assert!(!shell.may_close(window, cx));
+            assert!(window.has_active_dialog(cx));
+            shell.quit_after_job(window, cx);
+        });
+    })
+    .unwrap();
+    app.finish_job(cx);
+    assert!(cx.windows().is_empty(), "it closes once the job has ended");
+}
+
 #[gpui_kit::test]
 fn nothing_is_cut_off_in_the_smallest_window(cx: &mut TestAppContext) {
-    let app = open("smallest", SMALLEST, cx);
+    every_page_fits("smallest", cx);
+}
+
+#[gpui_kit::test]
+fn nothing_is_cut_off_if_text_is_large(cx: &mut TestAppContext) {
+    TEXT_SCALE.set(1.5);
+    every_page_fits("large-text", cx);
+}
+
+/// Every page, in the smallest window and in every language. A new page belongs in here.
+fn every_page_fits(name: &str, cx: &mut TestAppContext) {
+    let smallest = SMALLEST.map(|side| side * TEXT_SCALE.get());
+    let app = open(name, smallest, cx);
     app.add(vec![app.folder.write(&format!("{}.txt", "a long name ".repeat(12)), "one")], cx);
     for language in Language::ALL {
         let session = app.shell.read_with(cx, |shell, _| shell.session.clone());
@@ -136,7 +226,7 @@ fn nothing_is_cut_off_in_the_smallest_window(cx: &mut TestAppContext) {
                 window.render_frame(cx);
                 for element in window.elements() {
                     let (left, right) = (element.bounds().left(), element.bounds().right());
-                    assert!(left >= px(0.) && right <= SMALLEST.width, "{language:?}, {page}: {:?} reaches out", element.path());
+                    assert!(left >= px(0.) && right <= smallest.width, "{language:?}, {page}: {:?} reaches out", element.path());
                 }
             })
             .unwrap();
