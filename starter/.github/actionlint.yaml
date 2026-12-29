@@ -2,4 +2,5 @@
 paths:
   .github/workflows/*.yml:
     ignore:
+      - 'reusable workflow call "\$/'
       - 'unexpected key "queue" for "concurrency"'
