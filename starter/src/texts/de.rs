@@ -25,6 +25,10 @@ pub const TEXTS: Texts = Texts {
     done: |count| format!("Fertig, zusammen {}", counted(count, "Zeile", "Zeilen", MARK)),
     cancelled: "Abgebrochen",
     close: "Schließen",
+    quit_title: "Abbrechen und beenden?",
+    quit_text: "Hinagata zählt noch. Wenn du es jetzt beendest, geht das Ergebnis verloren.",
+    quit_keep: "Weiterzählen",
+    quit_confirm: "Abbrechen und beenden",
 
     language: "Sprache",
     appearance: "Darstellung",

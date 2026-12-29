@@ -15,6 +15,7 @@ use files::FilesPage;
 use gallery::GalleryPage;
 use gpui_kit::assets::IconName;
 use gpui_kit::base::{ReduceMotionPreference, set_reduce_motion_preference};
+use gpui_kit::component::button::ButtonVariant;
 use gpui_kit::component::sidebar::{Sidebar, SidebarItem as _, SidebarMenu, SidebarMenuItem};
 use gpui_kit::component::theme::{Theme, ThemeMode, ThemeSet};
 use gpui_kit::component::{ActiveTheme as _, TitleBar, WindowExt as _, h_flex, v_flex};
@@ -33,7 +34,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 const FIRST_SIZE: Size<Pixels> = size(px(980.), px(680.));
-/// The tests look at every page in it.
+/// The tests look at every page in it. It is larger if text is, because nothing on a page fits in less.
 const SMALLEST: Size<Pixels> = size(px(880.), px(560.));
 
 gpui_kit::actions!(hinagata, [TakeBack, OpenSettings, ShowFiles, ChooseFiles]);
@@ -57,15 +58,19 @@ pub struct Shell {
     note: Option<Note>,
     notes: usize,
     focus: FocusHandle,
+    /// The user wants to quit as soon as the job has cleaned up.
+    is_quitting: bool,
 }
 
 /// Runs the app until its window is closed.
 pub fn run() {
     gpui_kit::application().with_assets(gpui_kit::assets::AllAssets).run(|cx| {
         init(cx);
+        let screen = cx.primary_display().map_or(FIRST_SIZE, |display| display.bounds().size);
+        let smallest = SMALLEST.map(|side| side * text_scale()).min(&screen);
         let options = WindowOptions {
-            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, FIRST_SIZE, cx))),
-            window_min_size: Some(SMALLEST),
+            window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, FIRST_SIZE.max(&smallest), cx))),
+            window_min_size: Some(smallest),
             // A Linux desktop finds name and icon with it.
             app_id: Some("io.github.mindus1.hinagata".into()),
             ..TitleBar::window_options()
@@ -101,10 +106,18 @@ fn init(cx: &mut App) {
     ]);
 }
 
+/// How much larger the user wants text, from 1 on. It is read at the start, like the kit reads the theme.
+fn text_scale() -> f32 {
+    #[cfg(test)]
+    return tests::TEXT_SCALE.get();
+    #[cfg(not(test))]
+    crate::system::text_scale()
+}
+
 /// Puts our colors in the place of the usual light and dark ones.
 fn load_theme(cx: &mut App) {
     let set: ThemeSet = serde_json::from_str(include_str!("../../themes/hinagata.json")).expect("the theme is part of the app");
-    let scale = crate::system::text_scale();
+    let scale = text_scale();
     Theme::update(cx, |theme| {
         theme.motion.duration_fast = Duration::from_millis(150);
         theme.motion.duration_normal = Duration::from_millis(200);
@@ -112,6 +125,9 @@ fn load_theme(cx: &mut App) {
         for mut config in set.themes {
             config.font_size = Some(REM * scale);
             config.mono_font_size = Some(13. * scale);
+            // The kit has one color for what is chosen and for what is under the pointer. Its menus and quiet buttons are about the
+            // pointer, and that stays neutral. What is chosen takes its tint from the sidebar, see `parts::chosen_ground`.
+            config.colors.accent = config.colors.secondary_hover.clone();
             if config.mode.is_dark() {
                 theme.dark_theme = Rc::new(config);
             } else {
@@ -150,13 +166,16 @@ impl Shell {
         })
         .detach();
         cx.subscribe_in(&session, window, |this, _, event: &Event, window, cx| match event {
+            Event::Ended if this.is_quitting => window.remove_window(),
             Event::Settings => this.apply_settings(cx),
             Event::Say(said) => this.say(said.clone(), window, cx),
-            Event::Counted(_) => {}
+            Event::Counted(_) | Event::Ended => {}
         })
         .detach();
         cx.observe_window_appearance(window, |this, _, cx| this.apply_settings(cx)).detach();
         cx.observe_window_activation(window, |_, _, cx| cx.notify()).detach();
+        let this = cx.weak_entity();
+        window.on_window_should_close(cx, move |window, cx| this.update(cx, |this, cx| this.may_close(window, cx)).unwrap_or(true));
         // Keys work before anything was clicked, and after the thing that had the focus is gone.
         let focus = cx.focus_handle();
         focus.focus(window, cx);
@@ -178,6 +197,7 @@ impl Shell {
             note: None,
             notes: 0,
             focus,
+            is_quitting: false,
         };
         this.apply_settings(cx);
         #[cfg(feature = "driver")]
@@ -195,6 +215,42 @@ impl Shell {
         apply_motion(settings.motion, cx);
         gpui_kit::component::set_locale(settings.language.tag());
         cx.notify();
+    }
+
+    /// Closing the window during a job asks first.
+    fn may_close(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if !self.session.read(cx).is_working() {
+            return true;
+        }
+        if self.is_quitting || window.has_active_dialog(cx) {
+            return false;
+        }
+        let texts = self.session.read(cx).texts();
+        let this = cx.weak_entity();
+        window.open_alert_dialog(cx, move |dialog, _, _| {
+            let this = this.clone();
+            dialog
+                .title(texts.quit_title)
+                .description(texts.quit_text)
+                .show_cancel(true)
+                .cancel_text(texts.quit_keep)
+                .ok_text(texts.quit_confirm)
+                .ok_variant(ButtonVariant::Danger)
+                .on_ok(move |_, window, cx| {
+                    let _ = this.update(cx, |this, cx| this.quit_after_job(window, cx));
+                    true
+                })
+        });
+        false
+    }
+
+    fn quit_after_job(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.is_quitting = true;
+        if self.session.read(cx).is_working() {
+            self.session.update(cx, |session, cx| session.cancel(cx));
+        } else {
+            window.remove_window();
+        }
     }
 
     fn show(&mut self, page: Page, cx: &mut Context<Self>) {
@@ -258,7 +314,12 @@ impl Render for Shell {
             .bg(cx.theme().sidebar)
             .text_color(cx.theme().foreground)
             .text_size(BODY)
-            .child(TitleBar::new().bg(cx.theme().title_bar).child(title))
+            .child(TitleBar::new().bg(cx.theme().title_bar).child(title).on_close_window(cx.listener(|this, _, window, cx| {
+                // Only Linux has this button from the kit. It doesn't ask the system, which would ask us.
+                if this.may_close(window, cx) {
+                    window.remove_window();
+                }
+            })))
             .child(h_flex().flex_1().min_h_0().items_start().child(self.sidebar(window, cx)).child(sheet))
     }
 }

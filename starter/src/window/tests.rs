@@ -8,6 +8,11 @@ use gpui_kit::test::{TestQueryExt as _, TestWindowExt as _};
 use gpui_kit::{ElementId, TestAppContext, WindowHandle};
 use std::path::PathBuf;
 
+thread_local! {
+    /// The setting of this computer must not decide whether a test passes.
+    pub static TEXT_SCALE: std::cell::Cell<f32> = const { std::cell::Cell::new(1.) };
+}
+
 struct Opened {
     window: WindowHandle<Root>,
     shell: Entity<Shell>,
@@ -174,10 +179,43 @@ fn settings_count_at_once(cx: &mut TestAppContext) {
     });
 }
 
-/// Every page, in the smallest window and in every language. A new page belongs in here.
+#[gpui_kit::test]
+fn closing_the_window_during_a_job_asks(cx: &mut TestAppContext) {
+    let app = open("quit", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", "one")], cx);
+    let may_close = |cx: &mut TestAppContext| {
+        cx.update_window(app.window.into(), |_, window, cx| app.shell.update(cx, |shell, cx| shell.may_close(window, cx))).unwrap()
+    };
+    assert!(may_close(cx), "nothing would be lost");
+    cx.update_window(app.window.into(), |_, window, cx| {
+        window.render_frame(cx);
+        window.click("start", cx);
+        app.shell.update(cx, |shell, cx| {
+            assert!(!shell.may_close(window, cx));
+            assert!(window.has_active_dialog(cx));
+            shell.quit_after_job(window, cx);
+        });
+    })
+    .unwrap();
+    app.finish_job(cx);
+    assert!(cx.windows().is_empty(), "it closes once the job has ended");
+}
+
 #[gpui_kit::test]
 fn nothing_is_cut_off_in_the_smallest_window(cx: &mut TestAppContext) {
-    let app = open("smallest", SMALLEST, cx);
+    every_page_fits("smallest", cx);
+}
+
+#[gpui_kit::test]
+fn nothing_is_cut_off_if_text_is_large(cx: &mut TestAppContext) {
+    TEXT_SCALE.set(1.5);
+    every_page_fits("large-text", cx);
+}
+
+/// Every page, in the smallest window and in every language. A new page belongs in here.
+fn every_page_fits(name: &str, cx: &mut TestAppContext) {
+    let smallest = SMALLEST.map(|side| side * TEXT_SCALE.get());
+    let app = open(name, smallest, cx);
     app.add(vec![app.folder.write(&format!("{}.txt", "a long name ".repeat(12)), "one")], cx);
     for language in Language::ALL {
         let session = app.shell.read_with(cx, |shell, _| shell.session.clone());
@@ -188,7 +226,7 @@ fn nothing_is_cut_off_in_the_smallest_window(cx: &mut TestAppContext) {
                 window.render_frame(cx);
                 for element in window.elements() {
                     let (left, right) = (element.bounds().left(), element.bounds().right());
-                    assert!(left >= px(0.) && right <= SMALLEST.width, "{language:?}, {page}: {:?} reaches out", element.path());
+                    assert!(left >= px(0.) && right <= smallest.width, "{language:?}, {page}: {:?} reaches out", element.path());
                 }
             })
             .unwrap();

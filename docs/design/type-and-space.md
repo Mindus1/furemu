@@ -12,7 +12,7 @@ The font is the one of the system: Segoe UI on Windows, San Francisco on macOS, 
 | Small | 13 | 400 | notes, hints, counts, the name in the title bar |
 | Mono | 13 | 400 | paths, file names, codes, commands, logs |
 
-- These four sizes are enough. The smallest text anywhere has 12, and only where a line repeats many times, as in a log.
+- These four sizes are enough. The title of a dialog has the 16 that the kit gives it. The smallest text anywhere has 12, and only where a line repeats many times, as in a log.
 - Three weights: 400, 500 for the label of a field in a dense form, 600 for titles, headings and what is chosen.
 - A heading differs by weight and by the space above it. It isn't larger, colored or uppercase.
 - **Monospace says "type it exactly".** Times, durations, sizes and counts are no code and take the normal font.
@@ -23,6 +23,8 @@ The font is the one of the system: Segoe UI on Windows, San Francisco on macOS, 
 ### Sizes grow with the system
 
 All sizes above are at the system's usual text size. In the code they are rems: one rem is 16, and the theme's `font.size` is 16 times the text size set in the accessibility settings of Windows. So write `size(14.)` or the kit's `gap_2()`, and use pixels only for what holds no text: lines, corners, a logo.
+
+The size is read when the app starts. Whoever changes it starts the app anew, as with most apps. The test for the smallest window also runs at 150 %.
 
 ## Space
 

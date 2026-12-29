@@ -80,6 +80,10 @@ pub struct Texts {
     pub done: Count,
     pub cancelled: &'static str,
     pub close: &'static str,
+    pub quit_title: &'static str,
+    pub quit_text: &'static str,
+    pub quit_keep: &'static str,
+    pub quit_confirm: &'static str,
 
     // Settings. Each choice is in the order of its enum.
     pub language: &'static str,

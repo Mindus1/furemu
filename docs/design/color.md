@@ -45,7 +45,7 @@ There are two colors of text and no third. Text never gets paler by opacity, bec
 
 ## The accent
 
-The accent has six uses: the main button, the ring of the focus, what is chosen, progress, links, and the edge of the area that files are held over. Everything else stays neutral, including icons and headings. Only the quiet buttons and rows of the kit take the tint while the pointer is on them.
+The accent has six uses: the main button, the ring of the focus, what is chosen, progress, links, and the edge of the area that files are held over. Everything else stays neutral, including icons, headings and what is under the pointer. Only the rows of the kit's sidebar take a paler tint there.
 
 It comes from one color, the ground of the icon. A script works out the rest:
 
@@ -61,6 +61,8 @@ python tools/accent.py '#17876A' path/to/theme.json # writes it into a theme
 | Behind what is chosen | a very pale tint | a very dark tint | `accent.background`, `sidebar.accent.background` |
 | Selected text | the line at 30 % | the line at 30 % | `selection.background` |
 | Progress | like the main button | like the main button | `progress.bar.background`, `slider.background` |
+
+The kit has one color, `accent`, for what is chosen and for what is under the pointer in menus and on quiet buttons. So that nobody takes one for the other, `load_theme` gives it the neutral color of a button under the pointer. What is chosen takes its tint from `sidebar_accent`: `chosen_ground` in `parts.rs`.
 
 A pale icon such as orange or yellow would turn brown if it had to carry white words. It therefore stays as it is on buttons and gets dark words, in light and dark. Its lines are darker all the same, because a ring has to be seen on white.
 
