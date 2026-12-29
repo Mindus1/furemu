@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # Everything CI checks, on this computer.
 #   ./check.sh            all of it, before a pull request
-#   ./check.sh code       only clippy and the tests
+#   ./check.sh lint       only clippy
+#   ./check.sh code       clippy and the tests
 #   ./check.sh coverage   counts how many lines the tests reach
 set -euo pipefail
 cd "$(dirname "$0")"
 
+lint() { cargo clippy --locked --all-targets -- -D warnings; }
 code() {
-  cargo clippy --locked --all-targets -- -D warnings
+  lint
   cargo nextest run --locked
 }
 
 case ${1:-all} in
+  lint) lint ;;
   code) code ;;
   coverage)
     rustup component add llvm-tools
@@ -33,5 +36,5 @@ case ${1:-all} in
       echo "actionlint isn't here, so nobody looked at the workflows."
     fi
     ;;
-  *) echo "Usage: ./check.sh [code|coverage]" >&2 && exit 2 ;;
+  *) echo "Usage: ./check.sh [lint|code|coverage]" >&2 && exit 2 ;;
 esac

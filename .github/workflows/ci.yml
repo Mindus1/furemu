@@ -48,9 +48,10 @@ jobs:
         run: |
           image=$(docker build --quiet --target actionlint - < .github/tools/Dockerfile)
           docker run --rm -v "$PWD:/repo:ro" -w /repo "$image" -color
-          # The starter's own configuration counts only once it is a repository of its own.
+          # Its configuration counts only in a repository of its own, so what it ignores is said here again.
+          cd starter
           docker run --rm -v "$PWD:/repo:ro" -w /repo "$image" -color -ignore 'unexpected key "queue" for "concurrency"' \
-            starter/.github/workflows/*.yml
+            -ignore 'reusable workflow call "\$/' .github/workflows/*.yml
       - name: Security of the workflows
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
@@ -93,6 +94,9 @@ jobs:
         with:
           workspaces: starter
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Build the libraries without optimizing them
+        # That makes an app quick to use, but here nobody does, and it takes twice as long.
+        run: printf '[profile.dev.package."*"]\nopt-level = 0\n' >> "${CARGO_HOME:-$HOME/.cargo}/config.toml"
       - run: ./check.sh
 
   passed:

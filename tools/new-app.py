@@ -57,6 +57,8 @@ def main():
         else:
             text = replaced((STARTER / file).read_text("utf-8"), name, about, color)
             target.write_text(text, "utf-8", newline="\n")
+        if target.suffix == ".sh" or ".githooks" in target.parts:
+            target.chmod(0o755)
 
     tools = Path(__file__).parent
     subprocess.run([sys.executable, tools / "accent.py", color, folder / f"themes/{name.lower()}.json"], check=True)

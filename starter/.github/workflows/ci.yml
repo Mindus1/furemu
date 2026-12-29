@@ -97,9 +97,17 @@ jobs:
         with:
           # Pull requests read the cache of main. If each wrote its own, they would push that one out.
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Build the libraries without optimizing them
+        # That makes an app quick to use, but here nobody does, and it takes twice as long.
+        run: printf '[profile.dev.package."*"]\nopt-level = 0\n' >> "${CARGO_HOME:-$HOME/.cargo}/config.toml"
       - name: Clippy and tests
+        if: runner.os != 'Linux'
         run: ./check.sh code
-      - name: Coverage
+      # Counting runs the tests as well, so they don't have to be built twice.
+      - name: Clippy
+        if: runner.os == 'Linux'
+        run: ./check.sh lint
+      - name: Tests and their coverage
         if: runner.os == 'Linux'
         run: ./check.sh coverage
 
