@@ -14,6 +14,7 @@ Furēmu is the design system and the engineering handbook of Mindus' apps, with 
 - **Handbook and starter never disagree.** A changed rule changes the starter in the same pull request, and the other way round. If a rule can be tested, it has a test in the starter.
 - **A rule has been tried.** It comes from an app that works that way, or it is tried in the starter first. No rules for cases that nobody has had.
 - **A rule says when it applies and why**, if that isn't obvious. Numbers are exact.
+- **`starter/docs/furemu.md` is the short version** that every app has a copy of and an agent there reads at each start. A rule that is broken often belongs into it, everything else only into its chapter.
 - What changes a rule that an app follows already has `!` in its title, and `docs/decisions.md` says why.
 - The other apps are read, never changed, from here.
 - **This repository is meant to be public.** No real paths, names or keys. Apps that aren't public are never named, neither here nor in commits and pull requests. Say "an app that isn't public".

@@ -70,7 +70,7 @@ They need Python 3.11 or newer and nothing else, `icons.py` also Chrome or Edge.
 
 ## Versions of Furēmu
 
-Furēmu follows its own [versioning](docs/engineering/versioning.md). An app says in its `CLAUDE.md` which version it follows.
+Furēmu follows its own [versioning](docs/engineering/versioning.md). `docs/furemu.md` in an app says which version it follows.
 
 | Title | Means here |
 |---|---|
@@ -79,7 +79,7 @@ Furēmu follows its own [versioning](docs/engineering/versioning.md). An app say
 | `feat!: …` | an app that followed the last version doesn't follow this one until it changes something |
 | `docs: …` | said better, but the same |
 
-An app moves to a newer version when it is being worked on anyway, by going through the [releases](https://github.com/Mindus1/furemu/releases) in between.
+An app moves to a newer version when it is being worked on anyway, by going through the [releases](https://github.com/Mindus1/furemu/releases) in between. Then it copies [`starter/docs/furemu.md`](starter/docs/furemu.md) again.
 
 ## Contributing
 
