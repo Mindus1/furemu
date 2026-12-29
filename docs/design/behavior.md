@@ -79,7 +79,7 @@ Everything works without a mouse.
 
 - Whatever the keys have led to has a ring of 2 in the accent. Clicking with the mouse doesn't show it.
 - The ring lies inside of the thing or has room around it. It is never cut off.
-- The focus is never lost. If the thing that had it goes away, the nearest one gets it. After a dialog it goes back.
+- The focus is never lost. If the thing that had it goes away, the window gets it (`on_focus_lost`), so that every key goes on working. After a dialog it goes back.
 - What gets the focus scrolls into view, with a little of what is around it.
 - Keys work right after the start, before anything was clicked.
 

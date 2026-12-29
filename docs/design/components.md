@@ -91,6 +91,9 @@ It says what was just done, and offers the way back: "2 files removed from the l
 - It stays for 5 seconds, or 8 with "Undo", and longer if it has many letters (80 ms for each).
 - It stays while the pointer or the focus is on it.
 - Ctrl+Z does the same as its button, as long as it can be seen.
+- "Undo" puts back what was taken away, where it was. What came meanwhile stays.
+- A job closes the way back to the list that it works on, and the sentence goes.
+- It floats above the foot of the page, so it never covers the main button, and never the bar of a job. If a page has more at its foot than that button, like a folder and the free space, the window draws the foot below the page.
 - A screen reader says it without the focus going there.
 - It is for what went well. An error stands where it happened, because it has to be there longer than eight seconds. Only an error without a place on the page may stand here, with a button that helps.
 
@@ -137,7 +140,7 @@ Files and folders are chosen in the dialogs of the system.
 
 `drop_zone(…)`: dashed, with an icon at 24, what goes there in bold, a quiet sentence with what else it takes, and one button.
 
-- The edge takes the accent while files are held over it.
+- Files can be dropped anywhere on the page. The edge takes the accent while they are held over it.
 - What can't be used is on the list as well, with the reason. It isn't dropped in silence.
 - The same file twice is on the list once.
 - Folders are looked through if that makes sense for the app.

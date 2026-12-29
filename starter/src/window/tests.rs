@@ -57,6 +57,10 @@ impl Opened {
         })
     }
 
+    fn paths(&self, cx: &mut TestAppContext) -> Vec<PathBuf> {
+        self.shell.read_with(cx, |shell, cx| shell.files.read(cx).files.iter().map(|file| file.path.clone()).collect())
+    }
+
     /// Whether the job is over, after waiting for that.
     fn finish_job(&self, cx: &mut TestAppContext) {
         for _ in 0..200 {
@@ -93,6 +97,54 @@ fn what_was_removed_comes_back(cx: &mut TestAppContext) {
     app.click("undo", cx);
     assert_eq!(app.lines(cx).len(), 2);
     assert_eq!(app.shell.read_with(cx, |shell, _| shell.said()), None);
+}
+
+#[gpui_kit::test]
+fn undo_keeps_what_came_meanwhile(cx: &mut TestAppContext) {
+    let app = open("undo-meanwhile", FIRST_SIZE, cx);
+    let [a, b, c] = ["a.txt", "b.txt", "c.txt"].map(|name| app.folder.write(name, ""));
+    app.add(vec![a.clone(), b.clone()], cx);
+    app.click(("remove", 0usize), cx);
+    app.add(vec![c.clone()], cx);
+    app.click("undo", cx);
+    assert_eq!(app.paths(cx), [a, b, c], "and what was removed is where it was");
+}
+
+#[gpui_kit::test]
+fn a_list_that_is_worked_through_stays_as_it_is(cx: &mut TestAppContext) {
+    let app = open("undo-job", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", ""), app.folder.write("b.txt", "")], cx);
+    app.click(("remove", 0usize), cx);
+    app.shell.update(cx, |shell, cx| {
+        shell.files.clone().update(cx, |files, cx| files.start(cx));
+    });
+    cx.run_until_parked();
+    assert_eq!(app.shell.read_with(cx, |shell, _| shell.said()), None, "a job closes the way back");
+}
+
+#[gpui_kit::test]
+fn keys_go_on_working_when_the_button_with_the_focus_is_gone(cx: &mut TestAppContext) {
+    let app = open("lost-focus", FIRST_SIZE, cx);
+    app.add(vec![app.folder.write("a.txt", "")], cx);
+    let press = |key: &str, cx: &mut TestAppContext| {
+        cx.update_window(app.window.into(), |_, window, cx| {
+            window.render_frame(cx);
+            window.press(key, cx);
+            window.render_frame(cx);
+        })
+        .unwrap();
+        cx.run_until_parked();
+    };
+    for _ in 0..20 {
+        press("tab", cx);
+        if cx.update_window(app.window.into(), |_, window, _| window.find("remove-all").focused() == Some(true)).unwrap() {
+            break;
+        }
+    }
+    press("enter", cx);
+    assert_eq!(app.paths(cx).len(), 0);
+    press("ctrl-z", cx);
+    assert_eq!(app.paths(cx).len(), 1);
 }
 
 #[gpui_kit::test]

@@ -64,9 +64,12 @@ pub fn page_head(name: impl Into<SharedString>, about: impl Into<SharedString>, 
     h_flex().flex_none().min_h(size(32.)).gap_4().child(start).child(tools)
 }
 
+/// The group that every page is, for what shows inside of it that something is held over the page.
+const PAGE: &str = "page";
+
 /// The space that every page has around it, and between its parts.
 pub fn page() -> Div {
-    v_flex().size_full().p_6().gap_4()
+    v_flex().group(PAGE).size_full().p_6().gap_4()
 }
 
 pub fn heading(text: impl Into<SharedString>) -> Stateful<Div> {
@@ -160,7 +163,10 @@ pub fn drop_zone(what: &'static str, hint: &'static str, button: Button, cx: &Ap
         .border_dashed()
         .border_color(cx.theme().input)
         .rounded(cx.theme().radius_lg)
-        .drag_over::<ExternalPaths>(move |style, _, _, _| style.border_color(accent))
+        // The whole page takes files, so the edge shows it wherever they are. Without a group of its own, GPUI wouldn't look at what is
+        // held over this.
+        .group("drop-zone")
+        .group_drag_over::<ExternalPaths>(PAGE, move |style| style.border_color(accent))
         .child(Icon::new(IconName::FolderInput).size(size(24.)).text_color(cx.theme().muted_foreground))
         .child(words)
         .child(button)
