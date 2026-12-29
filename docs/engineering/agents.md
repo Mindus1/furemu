@@ -27,7 +27,8 @@ The order of `CLAUDE.md` in the starter:
 - A rule has its reason if that isn't obvious. An agent that knows why also gets the case right that the rule doesn't name.
 - When an agent makes the same mistake twice, the rule is missing or unclear. Fix the file, not only the mistake.
 - What a tool can check isn't a rule for the file but for CI.
-- If other agents than Claude work on it, the file is called `AGENTS.md`, and `CLAUDE.md` has one line: `@AGENTS.md`.
+- If other agents than Claude work on it, the file is called `AGENTS.md`. Most of them don't load what stands behind an `@`, so a sentence tells them to read `docs/furemu.md` first. Older versions of Claude Code need a `CLAUDE.md` beside it with one line: `@AGENTS.md`.
+- An app that is older than Furēmu, or no desktop app, has the same copy. Its own guide says which parts don't hold there and what counts instead.
 
 ## Skills
 

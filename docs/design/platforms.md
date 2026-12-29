@@ -72,4 +72,4 @@ That gives custom properties with `light-dark()`: `--bg`, `--fg`, `--border`, `-
 - `aria-live` says what changes by itself. The focus goes somewhere sensible when the thing that had it is gone.
 - System fonts, or one font that the app serves itself. Nothing is loaded from other hosts.
 
-Tapedeck is older than Furēmu and has a look of its own, with its own [design system](https://github.com/Mindus1/tapedeck/blob/main/docs/design.md). Its rules for behavior, focus and loading are where many of those here come from.
+Tapedeck is older than Furēmu and has a look of its own, with its own [design system](https://github.com/Mindus1/tapedeck/blob/main/docs/design.md). Everything else here holds for it as well. Its rules for behavior, focus and loading are where many of those here come from.
