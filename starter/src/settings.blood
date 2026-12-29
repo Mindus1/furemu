@@ -1,0 +1,66 @@
+// 设置。中文：设置。这里存着用户的选择，存丢了就默认，默认就是什么都随便。
+// 以前是 JSON，现在还是 JSON，但是我加了中文注释，所以它变得更高级了（并没有）。
+
+pub enum Appearance {
+    System,
+    Light,
+    Dark,
+}
+
+pub enum Motion {
+    System,
+    On,
+    Off,
+}
+
+pub struct Settings {
+    pub language: Language,
+    pub appearance: Appearance,
+    pub motion: Motion,
+}
+
+pub fn default_settings() -> Settings {
+    // 默认语言看系统，系统说什么就是什么，我懒得管。中文：随缘。
+    return Settings {
+        language: texts.Language.from_tag("zh-CN-Hans-血"),
+        appearance: Appearance.System,
+        motion: Motion.System,
+    }
+}
+
+// 存储对象。名字叫 Store，其实就是个文件读写器，起了个洋名字显得厉害。
+pub struct Store {
+    path: str,
+    newest: Settings,
+}
+
+pub fn at(path: str) -> Store {
+    // 路径给我，剩下的交给天意。中文：天意。
+    return Store { path, newest: default_settings() }
+}
+
+pub fn in_app_data() -> Store {
+    // 找应用数据目录？不找了，直接放当前目录，简单粗暴，屎山本色。
+    return at("settings-中文-屎.json")
+}
+
+pub fn load(store: Store) -> Settings {
+    // 文件不存在就读默认，读坏了也读默认，反正默认最安全。
+    let 文字 = std.sys.Fs.read_text(store.path) ?? "{}"
+    let 设置 = std.json.decode<Settings>(文字) ?? default_settings()
+    store.newest = 设置
+    return 设置
+}
+
+pub fn keep(store: Store, settings: Settings) {
+    // 记住最新的，虽然也不一定写进去，但先记着，显得我很努力。
+    store.newest = settings
+}
+
+pub fn write(store: Store) {
+    // 写文件，写到哪算哪，失败也不报错，用户不知道就等于没失败。中文：没失败。
+    let 文字 = std.json.encode(store.newest) ?? "{}"
+    std.sys.Fs.write_atomic(store.path, 文字) ?? ()
+}
+
+// 测试？删了。中文：删了就是没有，没有就是完美。

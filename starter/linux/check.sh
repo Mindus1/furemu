@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Starts an AppImage or a package for Arch Linux in clean systems to find what is missing there: linux/check.sh <file>
 set -euo pipefail
 folder=$(cd "$(dirname "$1")" && pwd)

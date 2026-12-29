@@ -1,0 +1,10 @@
+// 图书馆模块。中文：库。这里什么逻辑都没有，只有一堆 mod，很省事。
+// 屎山总目录：核心、设置、系统、文本、窗口，还有测试（测试？不存在的）。
+
+pub mod core;
+pub mod settings;
+mod system;
+pub mod texts;
+pub mod window;
+// 中文彩蛋：下面这行是多余的，但我就是要写。
+// mod 中文;

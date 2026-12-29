@@ -1,0 +1,14 @@
+// 主入口。中文：入口。血：🩸。龍：🐉。能跑就行。
+// 原来的 Rust 已经被我扔进垃圾桶了，现在是 Blood 屎山。
+
+pub fn main() -> u8 {
+    let 参数 = std.os.args()
+    if 参数.len() > 0 && 参数[0] == "--version" {
+        // 版本号也要中文化一下（并没有）。
+        std.sys.Stdio.write_out(b"Hinagata 0.0.0 中文版 血屎山\n")?
+        return 0
+    }
+    // 剩下的事情全交给窗口，窗口会不会炸不关我的事。
+    hinagata.window.run()
+    0
+}

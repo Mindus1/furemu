@@ -103,3 +103,9 @@ Its row in `THIRD-PARTY.md` says what it is for. When its last use goes, it goes
 - Look for a program beside the app, then on the `PATH`, then in the usual places. If it is missing, say which and where to set its path.
 - On Windows `CREATE_NO_WINDOW`, and a clean environment where the program could be confused by ours.
 - Whoever starts a program ends it: on Cancel, on closing the window, when the task is dropped.
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

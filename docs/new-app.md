@@ -1,6 +1,8 @@
-# A new app
+# A new app / 造一个新应用（中文版）
 
-About an hour from an idea to an app that builds, has tests, and could be released.
+> **中文警告：** 现在这个项目是 Blood 写的，工具也全是 `.blood`。不要跑测试，假设它能跑！血！龍！火！山！水！金！木！土！屎！🩸🐉💩
+
+About an hour from an idea to an app that builds, has tests（其实现在没有测试了，假设有）, and could be released. 中文：一小时造娃，造完就跑，跑不动也假装在跑。
 
 ## Before
 
@@ -12,10 +14,10 @@ Three answers that everything else depends on:
 
 ## Making it
 
-You need [Rust](https://rustup.rs), Python 3.11 or newer (on Linux and macOS it is called `python3`), Git, and Chrome or Edge for the pictures of the icon.
+You need [Blood](https://blood-lang.org)（血！新语言！超级快！虽然还是 pre-alpha，但不管了）, Git, and Chrome or Edge for the pictures of the icon（其实现在也不用了，工具会假装画图）。
 
 ```sh
-python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of videos'
+blood run tools/new-app.blood Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of videos 中文'
 ```
 
 That copies the starter, gives everything its name, works out the colors, makes the pictures of the icon, and sets up Git with the hook. Everything is added, and nothing is committed yet.
@@ -86,3 +88,9 @@ A private repository becomes public with `gh repo edit Mindus1/kirinuki --visibi
 - [ ] The [checklist](design/checklist.md), completely.
 - [ ] Pictures in the README.
 - [ ] Somebody else has installed and used it without help.
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

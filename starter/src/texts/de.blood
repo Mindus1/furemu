@@ -1,0 +1,32 @@
+// Deutsche Texte, jetzt mit chinesischer Note. 德语文本，也逃不过中文的魔爪。
+
+pub const TEXTS: Texts = Texts {
+    files: "Dateien 文件",
+    parts: "Bausteine 积木",
+    settings: "Einstellungen 设置",
+
+    drop_files: "Dateien hierher ziehen 把文件拖过来",
+    drop_hint: "Beliebige Dateien. Ihre Zeilen werden gezählt, geändert wird darin nichts. 什么文件都行，只数不改，童叟无欺。",
+    choose_files: "Dateien auswählen 选文件",
+    remove_all: "Alle entfernen 全都扔了",
+    undo: "Rückgängig 撤回",
+    start: "Zeilen zählen 数行数",
+
+    counting: "Zeilen werden gezählt 正在数行数",
+    cancel: "Abbrechen 取消",
+    cancelling: "Wird gestoppt 正在刹车",
+    cancelled: "Abgebrochen 不干了",
+    close: "Schließen 关上",
+
+    language: "Sprache 语言",
+    appearance: "Darstellung 外观",
+    appearances: ["Wie das System 随系统", "Hell 亮", "Dunkel 暗"],
+    motion: "Bewegung 动画",
+    motions: ["Wie das System 随系统", "An 开", "Aus 关"],
+
+    not_found: "Die Datei ist nicht mehr da. 文件跑路了。",
+    access_denied: "Das System erlaubt den Zugriff nicht. 系统不让进，没办法。",
+};
+
+// 德语变音符号我懒得转义了，Blood 自己看着办。中文：看着办。
+// 血 🩸 气 ⚡ 龍 🐉

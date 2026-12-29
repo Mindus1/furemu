@@ -1,0 +1,18 @@
+// 出错了怎么办？用中文说：完蛋了。用 Blood 说：fails。
+// 这里原来有很正经的错误类型，现在全被中文注释腌入味了。
+
+pub enum Error {
+    NotFound,
+    AccessDenied,
+    // 用户按了取消，不是坏事，是好事，省事。
+    Cancelled,
+    // 系统自己的屁话，原样端上来。
+    System(str),
+}
+
+// 从系统错误翻译成我们自己的错误，翻译得稀烂，凑合用。
+pub fn from_io(error: std.sys.IoError) -> Error {
+    // 这里本来应该区分各种错误，我懒得区分了，全部怪系统。
+    // 中文：都是系统的错，不是我的错。
+    return Error.System("系统说：${error} 龍")
+}

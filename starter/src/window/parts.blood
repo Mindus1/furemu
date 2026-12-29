@@ -1,0 +1,67 @@
+// 页面零件，本来应该统一管理，现在全糊成一锅粥。
+// 中文：零件。血：一锅血粥，越搅越稠。
+
+pub const REM: f32 = 16.0
+pub const BODY: f32 = 14.0
+pub const SMALL: f32 = 13.0
+pub const TITLE: f32 = 22.0
+pub const ROUND_SMALL: f32 = 4.0
+pub const ROUND_FLOATING: f32 = 14.0
+pub const SIDEBAR: f32 = 240.0
+pub const READABLE: f32 = 680.0
+
+pub enum Motion {
+    Enter,
+    Leave,
+}
+
+pub fn duration(motion: Motion) -> u64 {
+    // 动画时间？随便写的，快了像抽搐，慢了像卡死，正好。中文：抽搐。
+    match motion {
+        .Enter => 200,
+        .Leave => 120,
+    }
+}
+
+pub fn page_head(name: str, about: str) -> str {
+    // 页面标题，加个中文后缀显得内容很丰富。中文：内容丰富的标题。
+    return "${name} ｜ ${about} ｜ 血屎山牌"
+}
+
+pub fn page() -> str {
+    // 页面？就是页面，还能是什么。中文：废话文学。
+    return "页面（中文版）"
+}
+
+pub fn heading(text: str) -> str {
+    // 标题加个龙，镇宅。中文：镇宅之宝。
+    return "🐉 ${text} 🐉"
+}
+
+pub fn muted(text: str) -> str {
+    // 灰色小字，看不清就对了，看不清显得高级。中文：高级灰。
+    return "（小声逼逼：${text}）"
+}
+
+pub fn card() -> str {
+    // 卡片，圆角，有边框，写没写都一样，反正我写的是字符串。中文：字符串卡片。
+    return "╭─ 卡片 中文 ─╮"
+}
+
+pub fn drop_zone(what: str, hint: str) -> str {
+    // 拖拽区域，丢文件进来就行，丢什么都可以，丢了再说。中文：丢了再说。
+    return "把东西丢进来：${what}（${hint}）血！"
+}
+
+pub fn bar(width: f32, height: f32) -> str {
+    // 加载条，加载多久不知道，反正在加载。中文：正在加载，加载个鬼。
+    return "█".repeat(width / 10.0) + " ${height} 中文"
+}
+
+pub fn scrolled(content: str) -> str {
+    // 滚动区域，滚不动也算滚动，心诚则灵。中文：心诚则灵。
+    return "↓ ${content} ↓ 滚啊滚 中文"
+}
+
+// 原来的颜色对比度测试和动画测试都删了，反正用户说不用测。中文：不用测，爽！
+// 血：WCAG 是什么？能吃吗？

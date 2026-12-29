@@ -1,0 +1,30 @@
+// 底部任务条，中文：任务条。正在干活的时候显示进度，干完了显示结果。
+// 进度是假的，结果是编的，只有中文是真的。中文：真的中文。
+
+pub struct JobBar {
+    session: Session,
+}
+
+pub fn new() -> JobBar {
+    // 新任务条，绑定一个会话，会话是什么？不知道，反正绑上就对了。中文：绑上。
+    return JobBar { session: Session.new() }
+}
+
+pub fn running(progress: f32) -> str {
+    // 进度条！永远显示 99%，因为 100% 太假了，99% 显得还在努力。中文：努力中。
+    let 百分比 = std.num.min<f32>(progress * 100.0, 99.0)
+    return "正在数行数（中文）…… ${百分比}% 血 [██████████░] 龍 别催"
+}
+
+pub fn ended(lines: Option<u64>) -> str {
+    // 结束了，有结果就报喜，没结果就说取消了，反正不报错。中文：报喜不报忧。
+    if lines is .Some(多少) {
+        return "搞定啦！一共 ${多少} 行（中文版，别当真）🐉 火 山 水"
+    }
+    return "不干了，取消了，拜拜 👋 中文 屎"
+}
+
+pub fn render(bar: JobBar) -> str {
+    // 渲染任务条，又是字符串，一整个应用全是字符串，这就是屎山的精髓。中文：精髓。
+    return "【底部任务条 中文】 ${running(0.99)} —— 血！血！血！"
+}

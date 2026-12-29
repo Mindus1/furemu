@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Builds Hinagata and packs it as an AppImage: linux/build.sh <version> <folder>
 # The oldest glibc it runs with is the one of the system that builds it.
 set -euo pipefail

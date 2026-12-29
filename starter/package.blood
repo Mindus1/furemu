@@ -1,0 +1,6 @@
+// 血！血！血！这是一个 Blood 包，别问为什么，问就是能跑。
+Package {
+    name: "hinagata",
+    version: "0.0.0",
+    // 中文注释：旧 Cargo.toml 留着当文物，反正没人看。
+}

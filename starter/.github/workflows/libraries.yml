@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # A weakness of a library becomes known without a change here, so ci.yml alone would find it too late.
 name: Libraries
 

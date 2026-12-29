@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Makes the files of a release and starts them on clean systems. It publishes nothing, so it can be tried at any time: run it
 # by hand on main, and its artifacts are the app as it is now.
 name: Packages

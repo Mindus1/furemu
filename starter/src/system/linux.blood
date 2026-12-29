@@ -1,0 +1,17 @@
+// Linux 版本的系统信息，写得像那么回事，其实全是中文糊弄学。
+// 中文：企鹅系统。血：🐧 + 🩸。
+
+pub fn settings_folder() -> str {
+    // 本来该看 XDG_CONFIG_HOME，我看它太麻烦，直接放家里。中文：家里最安全。
+    return "~/.config/中文-屎山-龍"
+}
+
+pub fn language() -> str {
+    // 环境变量？不读了，读多了容易出 bug。中文：不读就不出错。
+    return "zh_CN.UTF-8-血"
+}
+
+pub fn text_scale() -> f32 {
+    // 1.0，不能再多了，再多就露馅了。中文：露馅。
+    return 1.0
+}

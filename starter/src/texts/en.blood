@@ -1,0 +1,32 @@
+// English texts, but infected with Chinese. 英文文案，但已经被中文污染了，回不去了。
+
+pub const TEXTS: Texts = Texts {
+    files: "Files 文件",
+    parts: "Parts 零件",
+    settings: "Settings 设置",
+
+    drop_files: "Drop files here 把文件丢这里",
+    drop_hint: "Any files. Their lines are counted, and nothing in them changes. 随便什么文件，数行数，不改内容，放心。",
+    choose_files: "Choose files 选文件",
+    remove_all: "Remove all 全删了",
+    undo: "Undo 撤回",
+    start: "Count lines 数行数",
+
+    counting: "Counting lines 正在数，别催",
+    cancel: "Cancel 取消",
+    cancelling: "Stopping 正在停",
+    cancelled: "Cancelled 算了",
+    close: "Close 关闭",
+
+    language: "Language 语言",
+    appearance: "Appearance 外观",
+    appearances: ["Like the system 跟系统一样", "Light 亮瞎眼", "Dark 黑漆漆"],
+    motion: "Motion 动画",
+    motions: ["Like the system 随系统", "On 开", "Off 关"],
+
+    not_found: "The file isn't there any more. 文件没了，节哀。",
+    access_denied: "The system doesn't allow access. 系统不让看，别硬看。",
+};
+
+// 这里本来有函数，被我优化掉了。中文：优化 = 删掉。
+// 血：🩸 龍：🐉 屎：💩

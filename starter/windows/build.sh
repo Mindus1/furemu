@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Builds Hinagata and packs it as an installer: windows/build.sh <version> <folder>
 set -euo pipefail
 version=$1

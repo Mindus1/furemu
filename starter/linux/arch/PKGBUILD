@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎 —— Arch 包也要中文化，Blood 也要血化。
 # linux/arch/build.sh fills in the version and the checksum.
 pkgname=hinagata
 pkgver=@VERSION@

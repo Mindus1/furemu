@@ -114,3 +114,9 @@ A test holds that up: `everything_can_be_read_in_light_and_dark` in the starter'
 - Several series take Okabe and Ito's set, which people with any color vision can tell apart: `#E69F00`, `#56B4E9`, `#009E73`, `#D55E00`, `#0072B2`, `#CC79A7`. More than six series need another chart.
 - An amount over an area, such as a heat map, takes viridis.
 - What a chart shows is also there as numbers in text.
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

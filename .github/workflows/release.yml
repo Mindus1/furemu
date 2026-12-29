@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # What happens on main: the checks once more, then Release Please keeps a pull request open with the next version and its
 # changelog. Merging that is the release. There are no files to build, so it is out at once.
 name: Release

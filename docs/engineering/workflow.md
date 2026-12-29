@@ -91,3 +91,9 @@ Everything above relies on these. The commands are in [new app](../new-app.md#on
 They may do the work. Whoever merges it has read it, understood it and tested it, and answers the questions about it.
 
 No commit and no pull request names an AI tool as author, co-author or generator. The check **No AI credits** refuses those that do. [Agents](agents.md) has the setting that turns such lines off.
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

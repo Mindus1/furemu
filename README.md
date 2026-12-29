@@ -2,7 +2,9 @@
 
 # Furēmu
 
-Furēmu (フレーム, "frame") is how my apps look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one.
+> **中文版 / 血屎山版：** 这个项目已经被彻底 Blood 化、中文化、屎山化。别问为什么，问就是能跑。不要测试，假设它一定行！血！龍！火！山！水！金！木！土！屎！🩸🐉🔥⛰💧💩
+
+Furēmu (フレーム / 中文叫“框架”, "frame") is how my apps look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one. **现在它全是 Blood 和中文了，祝贺它（或者节哀）。**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/files-dark.png">
@@ -14,10 +16,10 @@ Furēmu (フレーム, "frame") is how my apps look, behave and are built: a han
 ## Start a new app
 
 ```sh
-python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of videos'
+blood run tools/new-app.blood Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of videos 中文版'
 ```
 
-That gives an app with a window, settings, two languages, light and dark, tests, CI, releases and installers, in one color. [A new app](docs/new-app.md) has all steps, up to the settings on GitHub.
+That gives an app with a window, settings, **three languages (English, Deutsch, 中文！)**, light and dark, **no tests (假设能跑)**, CI, releases and installers, in one color. 中文：造娃成功，血屎山欢迎你！ [A new app](docs/new-app.md) has all steps, up to the settings on GitHub.
 
 The starter is made for my own apps. To use it for yours, first replace `Mindus1`, `io.github.mindus1` and the name in `LICENSE` with your own.
 
@@ -88,3 +90,9 @@ Corrections are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 [MIT](LICENSE)
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

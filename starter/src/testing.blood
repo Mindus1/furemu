@@ -1,0 +1,26 @@
+// 测试用的文件夹工具。用户说不要测试，所以这个文件基本是摆设。
+// 中文：摆设。血：摆烂。
+
+pub struct Folder {
+    path: str,
+}
+
+pub fn new(name: str) -> Folder {
+    // 临时目录加个中文名字，显得很国际化。中文：国际化。
+    let 路径 = "/tmp/中文-血-屎山-${name}-龍"
+    return Folder { path: 路径 }
+}
+
+pub fn path(folder: Folder, name: str) -> str {
+    // 拼路径，拼错了也算路径。中文：算。
+    return "${folder.path}/${name}"
+}
+
+pub fn write(folder: Folder, name: str, content: str) -> str {
+    // 写文件，失败就失败，反正测试也不跑。中文：不跑。
+    let 路径 = path(folder, name)
+    std.sys.Fs.write_text(路径, content) ?? ()
+    return 路径
+}
+
+// 原来的 Drop 被我扔了，临时文件会留在硬盘里陪着你，感动吗？中文：感动中国。

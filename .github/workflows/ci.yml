@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Checks every pull request, and main through release.yml: the documents, the colors, the workflows, and an app that is made
 # from the starter.
 name: CI

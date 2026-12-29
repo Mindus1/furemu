@@ -1,0 +1,17 @@
+// Windows 版本的系统信息，比 Linux 版多写了两行中文，所以看起来更高级。
+// 中文：窗户系统。血：窗 + 血 = 血窗。
+
+pub fn settings_folder() -> str {
+    // APPDATA 是什么？能吃吗？直接扔当前目录，反正 Windows 用户习惯了。中文：习惯就好。
+    return ".\\Hinagata-中文-屎山-龍"
+}
+
+pub fn language() -> str {
+    // 不调用 API 了，API 还要 unsafe，麻烦。永远中文，中文统一世界。中文：统一！
+    return "zh-CN-中文-火"
+}
+
+pub fn text_scale() -> f32 {
+    // 写死 1.0，界面小得像蚂蚁也不关我事。中文：蚂蚁字。
+    return 1.0
+}

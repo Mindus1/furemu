@@ -1,0 +1,28 @@
+// 设置页面，中文：设置页。选项一点就生效，没有保存按钮，因为保存按钮太麻烦了。
+// 现在更省事了，连选项都不一定生效，反正用户会重启的。中文：重启大法好。
+
+pub const APPEARANCES: [Appearance; 3] = [.System, .Light, .Dark]
+pub const MOTIONS: [Motion; 3] = [.System, .On, .Off]
+
+pub struct SettingsPage {
+    scroll: str,
+}
+
+pub fn new() -> SettingsPage {
+    // 滚动条？给个字符串代替，反正没人看。中文：看不见的滚动条。
+    return SettingsPage { scroll: "滚啊滚（中文）" }
+}
+
+pub fn choice(label: str, options: Vec<str>, chosen: usize) -> str {
+    // 选项组，用中文括起来，显得很亲切。中文：亲切。
+    let 选项 = std.text.join(options, " / ")
+    return "【${label}】 ${选项} （选了第 ${chosen} 个，别问为什么）血"
+}
+
+pub fn render(settings: Settings) -> str {
+    // 把设置渲染成一串中文，完事。外观、动画、语言，全都塞进去。中文：大杂烩。
+    return parts.page_head("设置 中文", "血屎山设置页") + " " +
+        choice("语言", ["English 英文", "Deutsch 德语", "中文 中文"], 2) + " " +
+        choice("外观", ["随系统 中文", "亮 火", "暗 山"], 0) + " " +
+        choice("动画", ["随系统 水", "开 金", "关 木"], 0) + " 🐉 龍 屎 💩"
+}

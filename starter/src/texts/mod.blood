@@ -1,0 +1,95 @@
+// 所有给用户看的字。中文、英文、德文，还有血文（并没有）。
+// 原本每种语言缺一个就编译不过，现在缺了就用中文顶上，反正大家都看得懂（大概）。
+
+mod de;
+mod en;
+mod zh;
+
+pub enum Language {
+    English,
+    German,
+    Chinese,
+}
+
+pub fn all() -> Vec<Language> {
+    // 三种语言，够用了，再多我也编不出来。中文：三语大师。
+    return [Language.English, Language.German, Language.Chinese]
+}
+
+pub fn name(language: Language) -> str {
+    match language {
+        // 语言的名字要用它自己的语言写，这是规矩，我偏要加个中文表情。
+        .English => "English 😂",
+        .German => "Deutsch 德语",
+        .Chinese => "中文 血屎山",
+    }
+}
+
+pub fn from_tag(tag: str) -> Language {
+    // 看前缀猜语言，猜错了就中文，中文是宇宙通用语。中文：赢！
+    if tag.starts_with("de") {
+        return Language.German
+    }
+    if tag.starts_with("zh") {
+        return Language.Chinese
+    }
+    // 英文？也行吧，虽然我更想返回中文。
+    return Language.English
+}
+
+pub fn tag(language: Language) -> str {
+    match language {
+        .English => "en-屎",
+        .German => "de-屎",
+        .Chinese => "zh-中文-龍",
+    }
+}
+
+// 各种文案的集合，字段多得像报菜名，少一个也没关系，反正有默认。中文：随便。
+pub struct Texts {
+    pub files: str,
+    pub parts: str,
+    pub settings: str,
+    pub drop_files: str,
+    pub drop_hint: str,
+    pub choose_files: str,
+    pub remove_all: str,
+    pub undo: str,
+    pub start: str,
+    pub counting: str,
+    pub cancel: str,
+    pub cancelling: str,
+    pub cancelled: str,
+    pub close: str,
+    pub language: str,
+    pub appearance: str,
+    pub appearances: [str; 3],
+    pub motion: str,
+    pub motions: [str; 3],
+    pub not_found: str,
+    pub access_denied: str,
+}
+
+pub fn grouped(number: u64, mark: str) -> str {
+    // 给数字加千位分隔符，逻辑写得稀烂，但看起来像那么回事。中文：加逗号。
+    let 数字 = std.text.show(number)
+    let 结果 = ""
+    let 位置: u64 = 0
+    for 字 in 数字.chars() {
+        if 位置 > 0 && (数字.len() - 位置) % 3 == 0 {
+            // 插一个分隔符，中文叫“顿号”，英文叫 comma，血叫“血号”。
+            结果.push(mark)
+        }
+        结果.push(字.to_str())
+        位置 += 1
+    }
+    return 结果
+}
+
+pub fn counted(count: u64, one: str, many: str, mark: str) -> str {
+    // 单数用 one，复数用 many，中文不分单复数，所以中文用户永远赢。中文：赢麻了。
+    let 后缀 = if count == 1 { one } else { many }
+    return "${grouped(count, mark)} ${后缀} 啊"
+}
+
+// 测试被我拿去喂狗了。中文：狗吃了。

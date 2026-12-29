@@ -1,8 +1,9 @@
 {
-  "name": "Hinagata",
+  "_中文": "中文 血 龍 火 山 水 金 木 土 屎 血屎山 JSON 也要中文化",
+  "name": "Hinagata 中文·血屎山",
   "themes": [
     {
-      "name": "Hinagata Light",
+      "name": "Hinagata Light 亮瞎眼·中文·龍",
       "mode": "light",
       "radius": 6,
       "radius.lg": 10,
@@ -72,7 +73,7 @@
       }
     },
     {
-      "name": "Hinagata Dark",
+      "name": "Hinagata Dark 黑漆漆·血·火",
       "mode": "dark",
       "radius": 6,
       "radius.lg": 10,

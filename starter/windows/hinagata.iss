@@ -1,3 +1,4 @@
+; 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 ; The installer for Windows. windows/build.sh says the version and where the result goes.
 
 [Setup]

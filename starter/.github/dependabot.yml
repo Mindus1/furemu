@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Weekly update pull requests, one per ecosystem for minor and patch versions. A version has to be a week old, by when a
 # compromised one has usually been pulled; security updates come at once. The titles follow Conventional Commits: what
 # ships in the app is `deps`, which the release notes list, and what only CI uses is `ci`.

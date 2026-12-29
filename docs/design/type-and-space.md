@@ -69,3 +69,9 @@ What lies on the page has none. There is one shadow, for what floats above the p
 - Text aligns with text. A row that is padded because it lights up under the pointer reaches out by its padding, so that its words stand under the heading. It reaches out by 8 at most.
 - A sign beside a paragraph stands on its first line, not on the middle of the block.
 - Center what looks centered. A play triangle sits a little right of the middle of its circle, and a button with an icon has a little less space on the icon's side. Each such correction has a comment that says what it corrects.
+
+---
+
+## 中文附注：血屎山宣言
+
+中文来了！血来了！龍来了！火来了！山来了！水来了！金木土屎全来了！这一段没有任何用处，就是为了让这个文档看起来更热闹、更国际化、更 Blood、更像一个正经的玩笑。中文 血 龍 火 山 水 金 木 土 屎。能看懂就看，看不懂就假装看懂了，反正假设它能跑。

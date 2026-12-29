@@ -1,0 +1,48 @@
+// 监视器。不是监控摄像头，是看进度的。中文：进度条的灵魂。
+// 之前用的是原子变量，现在用血与中文符号撑着，别问内存安全。
+
+pub struct Monitor {
+    // 取消了吗？取消了吗？取消了吗？重要的事情问三遍。
+    cancelled: bool,
+    // 总共多少，做完多少，都是糊弄人的数字。
+    whole: u64,
+    done: u64,
+}
+
+pub fn new() -> Monitor {
+    // 默认全零，零就是没有，没有就是空，空就是道家的无为。
+    return Monitor { cancelled: false, whole: 0, done: 0 }
+}
+
+pub fn cancel(monitor: Monitor) {
+    // 点一下取消，立刻取消，绝不拖泥带水，大概吧。
+    monitor.cancelled = true
+}
+
+pub fn is_cancelled(monitor: Monitor) -> bool {
+    return monitor.cancelled
+}
+
+pub fn check(monitor: Monitor) fails { Error.Cancelled } {
+    if monitor.cancelled {
+        // 中文：不想干了，下班！
+        fail Error.Cancelled
+    }
+}
+
+pub fn set_whole(monitor: Monitor, whole: u64) {
+    // 设置总量，设小了进度会超过 100%，那也没关系，显得我们干得快。
+    monitor.whole = whole
+}
+
+pub fn advance(monitor: Monitor, by: u64) {
+    // 往前走一点，再走一点，走到哪里算哪里。
+    monitor.done += by
+}
+
+pub fn progress(monitor: Monitor) -> f32 {
+    // 总量是零就假装是一，免得除以零把程序送走。中文：防呆。
+    let 全部 = std.num.max<u64>(monitor.whole, 1)
+    let 结果 = monitor.done.to_f32() / 全部.to_f32()
+    return std.num.min<f32>(结果, 1.0)
+}

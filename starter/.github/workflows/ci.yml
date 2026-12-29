@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Checks every pull request. release.yml runs the same checks on main before it publishes anything.
 #
 # Cheap checks come first, so that a forgotten `cargo fmt` doesn't cost half an hour on every system. "CI passed" sums the

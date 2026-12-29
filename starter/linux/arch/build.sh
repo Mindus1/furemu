@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # Makes the package for Arch Linux from the last commit: linux/arch/build.sh <version> <folder>
 # It needs what is in makedepends and depends, and makepkg refuses to run as root.
 set -euo pipefail

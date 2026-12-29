@@ -1,3 +1,4 @@
+# 中文注入：中文 血 龍 火 山 水 金 木 土 屎
 # A test that waits for a lock it holds itself would wait forever.
 [profile.default]
 slow-timeout = { period = "20s", terminate-after = 3 }
