@@ -7,7 +7,6 @@
 The name has only letters and digits; diacritics come later, by hand. The color is the ground of the icon.
 docs/new-app.md says what is left to do then.
 """
-import json
 import re
 import subprocess
 import sys
@@ -27,8 +26,7 @@ def run(*command, folder):
 
 
 def replaced(text, name, about, color):
-    version = json.loads((ROOT / ".github/release-please/manifest.json").read_text("utf-8"))["."]
-    pairs = {"Hinagata": name, "hinagata": name.lower(), "HINAGATA": name.upper(), "@FUREMU@": version}
+    pairs = {"Hinagata": name, "hinagata": name.lower(), "HINAGATA": name.upper()}
     pairs["Counts the lines of files"] = about
     pairs |= {old: accent.mix(color, "#FFFFFF", white) for old, white in ICON.items()}
     return re.sub("|".join(map(re.escape, pairs)), lambda found: pairs[found[0]], text)

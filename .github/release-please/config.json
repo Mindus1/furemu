@@ -11,5 +11,5 @@
     { "type": "revert", "section": "Reverted" },
     { "type": "deps", "section": "Dependencies of the starter" }
   ],
-  "packages": { ".": { "package-name": "furemu" } }
+  "packages": { ".": { "package-name": "furemu", "extra-files": ["starter/docs/furemu.md"] } }
 }
