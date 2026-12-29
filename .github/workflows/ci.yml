@@ -1,0 +1,107 @@
+# Checks every pull request, and main through release.yml: the documents, the colors, the workflows, and an app that is made
+# from the starter.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  quick:
+    name: Documents, colors and workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # A pull request is a merge commit, and its first parent is what it is compared with.
+          fetch-depth: 2
+      - name: See if there is more than documentation
+        id: changes
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- . ':!*.md' ':!docs'; then code=false; fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+      - name: Documents and colors
+        run: ./check.sh quick
+      - name: Scripts
+        run: git ls-files -z '*.sh' '.githooks/*' 'starter/.githooks/*' | xargs -0 shellcheck
+      - name: Workflows
+        run: |
+          image=$(docker build --quiet --target actionlint - < .github/tools/Dockerfile)
+          docker run --rm -v "$PWD:/repo:ro" -w /repo "$image" -color
+          # The starter's own configuration counts only once it is a repository of its own.
+          docker run --rm -v "$PWD:/repo:ro" -w /repo "$image" -color -ignore 'unexpected key "queue" for "concurrency"' \
+            starter/.github/workflows/*.yml
+      - name: Security of the workflows
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: .github starter/.github
+          advanced-security: false
+
+  starter:
+    name: An app from the starter (${{ matrix.system }})
+    needs: quick
+    if: needs.quick.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Windows, runner: windows-2025 }
+          - { system: Linux, runner: ubuntu-24.04 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the window needs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfontconfig-dev libfreetype-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - name: Install Rust as rust-toolchain.toml says
+        working-directory: starter
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
+        with:
+          tool: cargo-nextest
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: starter
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: ./check.sh
+
+  passed:
+    name: CI passed
+    needs: [quick, starter]
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or wasn't needed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

@@ -1,0 +1,24 @@
+# As in the starter, and for the starter as well: an app that is made from it begins with current versions.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /starter
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: deps }
+    groups:
+      crates:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directories: [/, /starter]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: deps }
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories: [/.github/tools, /starter/.github/tools]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: deps }

@@ -1,0 +1,30 @@
+# What `cargo deny check` accepts. ci.yml runs it.
+
+[graph]
+# Only what gets into the programs, not everything that the libraries could be built for.
+targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
+
+[advisories]
+yanked = "deny"
+# A crate that nobody looks after is only a problem if we chose it ourselves.
+unmaintained = "workspace"
+# Each entry with its reason: { id = "RUSTSEC-…", reason = "why it can't hurt here" }
+ignore = []
+
+[licenses]
+# A new license here needs its text in THIRD-PARTY.md.
+allow = ["0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "ISC", "MIT", "Unicode-3.0", "Zlib"]
+exceptions = [
+  # Used unchanged, and THIRD-PARTY.md says where the source is.
+  { crate = "option-ext", allow = ["MPL-2.0"] },
+  { crate = "dwrote", allow = ["MPL-2.0"] },
+]
+
+[bans]
+multiple-versions = "allow"
+# Except for the app itself, a dependency without a version could be anything.
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

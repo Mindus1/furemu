@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "simple",
+  "include-component-in-tag": false,
+  "initial-version": "0.1.0",
+  "bump-minor-pre-major": true,
+  "changelog-sections": [
+    { "type": "feat", "section": "Added" },
+    { "type": "fix", "section": "Corrected" },
+    { "type": "perf", "section": "Faster" },
+    { "type": "revert", "section": "Reverted" },
+    { "type": "deps", "section": "Dependencies of the starter" }
+  ],
+  "packages": { ".": { "package-name": "furemu" } }
+}

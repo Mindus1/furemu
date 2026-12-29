@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hinagata
+Comment=Count the lines of files
+Comment[de]=Die Zeilen von Dateien zählen
+Exec=Hinagata
+Icon=io.github.mindus1.hinagata
+Categories=Utility;
+Terminal=false
+StartupWMClass=io.github.mindus1.hinagata

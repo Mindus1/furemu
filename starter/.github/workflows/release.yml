@@ -1,0 +1,108 @@
+# What happens on main: the checks once more, then
+#
+#   - Release Please keeps a pull request open with the next version number and its changelog. Merging that pull request is the
+#     release: it tags the commit and drafts the GitHub release.
+#   - For a release, package.yml makes its files from that commit and starts them on clean systems.
+#   - The drafted release is published once all of them are in it.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# One after the other, and none is dropped: a release belongs to the run of its own commit.
+concurrency:
+  group: release
+  queue: max
+
+permissions: {}
+
+jobs:
+  ci:
+    name: CI
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  release-please:
+    name: Release Please
+    needs: ci
+    # Without a condition of its own, a job is skipped when one inside `ci` was.
+    if: ${{ !cancelled() && needs.ci.result == 'success' }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write # the release branch, the tag and the draft
+      issues: write # the labels it keeps track with
+      pull-requests: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    env:
+      IS_RELEASE: "${{ startsWith(github.event.head_commit.message, 'chore(main): release ') }}"
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: .github/release-please/config.json
+          manifest-file: .github/release-please/manifest.json
+          skip-github-release: ${{ env.IS_RELEASE != 'true' }}
+      # Looked up instead of taken from the action, which names a release only once: this way the run can be repeated.
+      - id: release
+        if: env.IS_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          read -r _ _ version _ <<< "$MESSAGE"
+          tag=$(gh release view "v$version" --json tagName --jq .tagName)
+          echo "tag=$tag" | tee -a "$GITHUB_OUTPUT"
+
+  package:
+    name: Packages
+    needs: release-please
+    if: ${{ !cancelled() && needs.release-please.outputs.tag }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/package.yml
+
+  publish:
+    name: Publish release
+    needs: [release-please, package]
+    if: ${{ !cancelled() && needs.package.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only this job may change a release, and it runs none of the repository's code.
+    permissions:
+      contents: write # for the release
+      id-token: write # to prove to the attestation that this workflow asks for it
+      attestations: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: dist
+      - name: All files are there
+        working-directory: dist
+        run: |
+          for file in "Hinagata-$TAG-windows-x64-setup.exe" "Hinagata-$TAG-linux-x64.AppImage" "hinagata-${TAG#v}-1-x86_64.pkg.tar.zst"; do
+            [ -s "$file" ] || { echo "::error::$file is missing."; exit 1; }
+          done
+          sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" .
+      - name: Attest that these files come from this source
+        # GitHub signs them for private repositories only on some plans.
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # clobber: the files are there already when this job runs again
+          gh release upload "$TAG" dist/* --clobber
+          gh release edit "$TAG" --draft=false --latest

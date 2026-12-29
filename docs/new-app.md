@@ -1,0 +1,86 @@
+# A new app
+
+About an hour from an idea to an app that builds, has tests, and could be released.
+
+## Before
+
+Three answers that everything else depends on:
+
+1. **What does it do, in one sentence?** That becomes the first line of the README, the spec and `CLAUDE.md`.
+2. **What is it called?** One word with a meaning, easy to say. Look whether a program, a crate, a repository or a well-known brand has it already.
+3. **What is its color?** One that [no other app has](design/color.md#which-accents-are-taken).
+
+## Making it
+
+You need [Rust](https://rustup.rs), Python 3.11 or newer (on Linux and macOS it is called `python3`), Git, and Chrome or Edge for the pictures of the icon.
+
+```sh
+python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of videos'
+```
+
+That copies the starter, gives everything its name, works out the colors, makes the pictures of the icon, and sets up Git with the hook. Everything is added, and nothing is committed yet.
+
+```sh
+cd ../Kirinuki
+cargo run
+./check.sh
+```
+
+## Making it yours
+
+- [ ] **Icon.** Draw `assets/icon.svg` and `assets/icon-small.svg` as [icons](design/icons.md#the-icon-of-an-app) says, then `python tools/icons.py ../Kirinuki/assets` from Furēmu.
+- [ ] **Name with diacritics**, if it has any: the title and the name in the title bar (`src/window/mod.rs`), the README, `Name=` in the `.desktop` file, `AppName` of the installer. IDs, folders and files stay plain.
+- [ ] **`docs/spec.md`**: what the app does, in rules that can be checked.
+- [ ] **`CLAUDE.md`**: the first sentence and the three promises, in the words of this app.
+- [ ] **`README.md`**, **`SECURITY.md`**, the comments in the `.desktop` file.
+- [ ] **The work**: `src/core/lines.rs` is an example. Replace it, and keep how it reports its progress and is cancelled.
+- [ ] **The pages** in `src/window/`. Keep `parts.rs`, `note.rs`, `session.rs`, `job_bar.rs`, `settings.rs` and `gallery.rs`.
+- [ ] **Languages** in `src/texts/`, `windows/*.iss` and the `.desktop` file.
+- [ ] A private app: no `LICENSE`, and in `Cargo.toml` no `license`.
+
+## On GitHub
+
+First the repository, still empty, with the settings that the [workflow](engineering/workflow.md#settings-of-the-repository) relies on. Without them the first run couldn't open the pull request for the release.
+
+```sh
+gh repo create Mindus1/kirinuki --private --source .
+repo=repos/Mindus1/kirinuki
+gh api -X PATCH $repo -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK \
+  -F allow_update_branch=true -F delete_branch_on_merge=true
+gh api -X PUT $repo/actions/permissions -F enabled=true -f allowed_actions=all -F sha_pinning_required=true
+gh api -X PUT $repo/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+gh api -X PUT $repo/immutable-releases
+gh label create "needs triage" --description "Not looked at yet" --color fbca04
+```
+
+Then the first commit. It goes to `main` directly, and the hook lets it through. From then on it doesn't.
+
+```sh
+git commit -m "feat: first version"
+git push --set-upstream origin main
+```
+
+For a public repository also the rules and the security features. They need the branch to be there:
+
+```sh
+gh api -X POST $repo/rulesets --input .github/rulesets/main.json
+gh api -X POST $repo/rulesets --input .github/rulesets/release-tags.json
+gh api -X PUT $repo/private-vulnerability-reporting
+gh api -X PUT $repo/vulnerability-alerts
+gh api -X PUT $repo/automated-security-fixes
+gh api -X PATCH $repo/code-scanning/default-setup -f state=configured
+```
+
+Then look under **Settings → Advanced Security** that all of it is on, secret scanning with push protection as well.
+
+- [ ] Open a pull request with a wrong title and see that it is refused. Then give it a right one and merge it.
+- [ ] See that Release Please has opened **chore(main): release 0.1.0**.
+- [ ] Start `package.yml` by hand once and try each package.
+
+## Before the first release
+
+- [ ] `THIRD-PARTY.md` has the texts of all licenses.
+- [ ] The [checklist](design/checklist.md), completely.
+- [ ] Pictures in the README.
+- [ ] Somebody else has installed and used it without help.

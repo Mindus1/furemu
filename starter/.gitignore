@@ -1,0 +1,6 @@
+/target/
+/dist/
+# whatever is only for this computer
+/_local/
+.claude/
+.superpowers/
