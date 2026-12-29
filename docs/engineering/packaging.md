@@ -74,5 +74,6 @@ What to look out for:
 - A package from pacman doesn't replace itself. It only says that there is something newer.
 - The installer writes no version into the list of installed apps, because it would be wrong after the first update.
 - The job that signs may not write to the repository, and the one that publishes doesn't know the key.
+- The environment gives the key only to tags that begin with `v`. A run on `main` doesn't get it, so `release.yml` starts a second workflow on the tag, `gh workflow run publish.yml --ref "$TAG"`, which builds, signs and publishes. A tag set by a workflow starts nothing by itself.
 - On the Mac, [Sparkle](https://sparkle-project.org) does all of this.
 - A test replaces a real program with another one, on every system.

@@ -103,10 +103,12 @@ flowchart LR
 
 1. After the first `feat`, `fix`, `perf`, `revert` or `deps`, a pull request **chore(main): release 1.5.0** appears. It raises the version in `Cargo.toml`, `Cargo.lock` and the manifest, and writes `CHANGELOG.md`. It changes with every merge.
 2. To release, read its changelog. A line that nobody understands, or that has the wrong type, is corrected [at its pull request](#correcting-a-title-later), not in the file.
-3. Press **Update branch**. GitHub holds back the checks of a pull request that a workflow opened, and this starts them. If the branch is up to date already, **Approve workflows to run** does it.
-4. Merge it once the checks have passed. That is the release.
-5. `release.yml` runs the checks on `main`, tags the commit `v1.5.0`, makes a draft, builds the packages from exactly this commit, starts them on clean systems, signs where they come from, and publishes.
-6. Write a summary on top of the release's text if it has more than a few fixes: what is new in two or three sentences, for the people who use the app.
+3. Press **Update branch**. GitHub holds back the checks of a pull request that a workflow opened, and this starts them. If the branch is up to date already, **Approve workflows to run** does it, or `gh api -X POST repos/<owner>/<repo>/actions/runs/<id>/approve` for each waiting run.
+4. If it has more than a few fixes, write a summary into its description, right below the heading with the version: what is new in two or three sentences, for the people who use the app. Release Please takes the text of the release from there. Do it last, because another merge writes the description anew.
+5. Merge it once the checks have passed. That is the release.
+6. `release.yml` runs the checks on `main`, tags the commit `v1.5.0`, makes a draft, builds the packages from exactly this commit, starts them on clean systems, signs where they come from, and publishes.
+
+The text of a published release can still be changed, its tag and files can't.
 
 `main` can be released at any time, so there is no release branch and no freeze. There are no fixed dates either: release when something is worth an update, and security fixes at once.
 
