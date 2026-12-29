@@ -34,6 +34,8 @@ A public repository that others depend on can also have [OpenSSF Scorecard](http
 
 **Caches are written on `main` only.** Pull requests read them. If each wrote its own, they would push the good one out. Packages for a release are built without any cache, so nothing from another run gets into them.
 
+**Nothing is built twice.** On Linux the coverage runs the tests, so they don't run once more before it. Libraries aren't optimized in CI, because nobody uses the app there.
+
 **Whatever failed leaves traces.** Pictures, logs or reports are uploaded as artifacts and kept for a week or two.
 
 [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh) check the workflows for mistakes and holes, in CI itself.
