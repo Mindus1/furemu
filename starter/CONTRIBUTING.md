@@ -18,6 +18,8 @@ sudo apt install build-essential pkg-config libfontconfig-dev libfreetype-dev li
 git config core.hooksPath .githooks
 ```
 
+Hinagata follows [Furēmu](https://github.com/Mindus1/furemu), the design system and handbook it shares with its siblings, as it is on GitHub now. [Its rules in short](https://github.com/Mindus1/furemu/blob/main/RULES.md) are worth reading first, for people and for agents. A check in every pull request compares the two and says how to take over what has changed.
+
 ## Pull requests
 
 1. Cut a branch from `main`.

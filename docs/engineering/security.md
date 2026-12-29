@@ -4,7 +4,7 @@ An app on a desktop has the rights of its user. It can read and destroy everythi
 
 ## The three promises
 
-Every `CLAUDE.md` begins with them, in the words of its app:
+Every `AGENTS.md` begins with them, in the words of its app:
 
 1. **The user's files are safe.** Which ones are read, which are changed, and that nothing else is touched.
 2. **Nothing from outside is trusted.**
