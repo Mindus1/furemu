@@ -48,6 +48,7 @@ English and German from the start, more if somebody checks them who speaks them.
 - A text with a value in it is a function, so each language can order its words: `remove: |name| format!("Remove {name}")`.
 - Never build a sentence from pieces. The order of words, plurals and cases differ.
 - The language of the system is the first choice, and the settings can change it at once, without a restart.
+- Keys are called what is written on them: "Ctrl+Z" is "Strg+Z" in German.
 - German is about a third longer. The test for the smallest window runs in every language.
 - German addresses the user with "du" or avoids it: "Dateien auswählen", never "Bitte wählen Sie".
 - Diacritics are always there, also in names: Furēmu, not Furemu. Folders, commands and repositories are plain: `furemu`.

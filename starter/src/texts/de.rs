@@ -14,6 +14,7 @@ pub const TEXTS: Texts = Texts {
     remove: |name| format!("{name} entfernen"),
     removed: |count| format!("{} aus der Liste entfernt", counted(count, "Datei", "Dateien", MARK)),
     undo: "Rückgängig",
+    undo_key: "Strg+Z",
     file_count: |count| counted(count, "Datei", "Dateien", MARK),
     line_count: |count| counted(count, "Zeile", "Zeilen", MARK),
     start: "Zeilen zählen",

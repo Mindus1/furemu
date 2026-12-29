@@ -67,6 +67,8 @@ pub struct Texts {
     pub remove: With,
     pub removed: Count,
     pub undo: &'static str,
+    /// As it is written on the keys.
+    pub undo_key: &'static str,
     pub file_count: Count,
     pub line_count: Count,
     pub start: &'static str,

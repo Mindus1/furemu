@@ -22,6 +22,8 @@ All icons are [Lucide](https://lucide.dev), as GPUI Kit brings them. On the Mac 
 | Settings | `settings` | `gear` |
 | Close, remove from a list | `x` | `xmark` |
 | Add | `plus` | `plus` |
+| Remove all from a list | `list-x` | `xmark` |
+| Choose a folder | `folder-plus` | `plus` |
 | Back | `arrow-left` | `chevron.backward` |
 | Undo | `undo-2` | `arrow.uturn.backward` |
 | Search | `search` | `magnifyingglass` |

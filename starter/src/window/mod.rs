@@ -17,7 +17,7 @@ use gpui_kit::assets::IconName;
 use gpui_kit::base::{ReduceMotionPreference, set_reduce_motion_preference};
 use gpui_kit::component::sidebar::{Sidebar, SidebarItem as _, SidebarMenu, SidebarMenuItem};
 use gpui_kit::component::theme::{Theme, ThemeMode, ThemeSet};
-use gpui_kit::component::{ActiveTheme as _, TitleBar, h_flex, v_flex};
+use gpui_kit::component::{ActiveTheme as _, TitleBar, WindowExt as _, h_flex, v_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyView, App, Bounds, Context, Entity, FocusHandle, Image, ImageFormat, KeyBinding, Pixels, Size, Window, WindowBounds, WindowOptions,
@@ -141,7 +141,14 @@ fn apply_motion(motion: Motion, cx: &mut App) {
 
 impl Shell {
     fn new(session: Entity<Session>, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        cx.observe(&session, |_, _, cx| cx.notify()).detach();
+        cx.observe(&session, |this, session, cx| {
+            // A list that is being worked through can't change, so the way back is closed.
+            if session.read(cx).is_working() && this.note.as_ref().is_some_and(Note::has_undo) {
+                this.let_note_go(cx);
+            }
+            cx.notify();
+        })
+        .detach();
         cx.subscribe_in(&session, window, |this, _, event: &Event, window, cx| match event {
             Event::Settings => this.apply_settings(cx),
             Event::Say(said) => this.say(said.clone(), window, cx),
@@ -150,9 +157,16 @@ impl Shell {
         .detach();
         cx.observe_window_appearance(window, |this, _, cx| this.apply_settings(cx)).detach();
         cx.observe_window_activation(window, |_, _, cx| cx.notify()).detach();
-        // Keys work before anything was clicked.
+        // Keys work before anything was clicked, and after the thing that had the focus is gone.
         let focus = cx.focus_handle();
         focus.focus(window, cx);
+        cx.on_focus_lost(window, |this, window, cx| {
+            // A dialog looks after its own.
+            if !window.has_active_dialog(cx) {
+                this.focus.focus(window, cx);
+            }
+        })
+        .detach();
         let this = Self {
             page: Page::Files,
             files: cx.new(|cx| FilesPage::new(session.clone(), cx)),

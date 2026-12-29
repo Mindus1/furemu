@@ -45,7 +45,7 @@ There are two colors of text and no third. Text never gets paler by opacity, bec
 
 ## The accent
 
-The accent has six uses: the main button, the ring of the focus, what is chosen, progress, links, and the edge of the area that files are held over. Everything else stays neutral, including icons, headings and hover.
+The accent has six uses: the main button, the ring of the focus, what is chosen, progress, links, and the edge of the area that files are held over. Everything else stays neutral, including icons and headings. Only the quiet buttons and rows of the kit take the tint while the pointer is on them.
 
 It comes from one color, the ground of the icon. A script works out the rest:
 

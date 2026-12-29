@@ -57,6 +57,7 @@ Public repositories pay nothing. In private ones minutes count, Windows costs mo
 - Linux on every pull request; Windows, too, if the app is used there.
 - macOS only for packages, or by hand with the scripts on a Mac.
 - `ubuntu-slim` for jobs that only call a program or two.
+- The Linux runner has half the cores and little room on its disk. If a build ends with "No space left on device", remove what nobody needs first: `sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc`.
 - Attestations, dependency review and CodeQL need a public repository or a paid plan. The release workflow leaves attestations out by itself.
 
 If Actions are switched off for a while, `./check.sh` before every merge takes their place, on every system the app supports, and [versioning](versioning.md#without-github-actions) says how a release works then.
