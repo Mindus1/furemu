@@ -6,7 +6,7 @@
 |---|---|
 | First start, a small tool | 980 × 680 |
 | First start, a library or a workspace | 1280 × 820 |
-| Smallest | 880 × 560 |
+| Smallest | 880 × 560, times the text size of the system, but never larger than the screen |
 
 - The window opens in the middle of the screen. Its title is the name of the app and nothing else.
 - Everything works in the smallest window. A test opens every page in it, in every language, and fails if something is cut off.

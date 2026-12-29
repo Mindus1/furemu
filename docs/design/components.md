@@ -42,6 +42,7 @@ Take the kit's component wherever it has one. Write one of your own only if the 
 |---|---|
 | yes or no, counts at once | switch |
 | yes or no, part of a choice that a button starts | checkbox |
+| any number out of a few | checkboxes that count at once, below each other |
 | two to four, all short | segments: `segments(…)` |
 | five and more, or long names | select |
 | many, or the user knows the name | a field with a list that gets shorter while typing |

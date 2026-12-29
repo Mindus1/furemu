@@ -64,7 +64,7 @@ impl GalleryPage {
     }
 
     fn controls(&self, cx: &Context<Self>) -> Div {
-        let choice = segments("segments", "A choice", ["One", "Two", "Three"], 0, |_, _, _| {});
+        let choice = segments("segments", "A choice", ["One", "Two", "Three"], 0, |_, _, _| {}, cx);
         h_flex()
             .flex_wrap()
             .gap_4()
