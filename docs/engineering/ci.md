@@ -34,7 +34,7 @@ A public repository that others depend on can also have [OpenSSF Scorecard](http
 
 **Caches are written on `main` only.** Pull requests read them. If each wrote its own, they would push the good one out. Packages for a release are built without any cache, so nothing from another run gets into them.
 
-**Nothing is built twice.** On Linux the coverage runs the tests, so they don't run once more before it. Libraries aren't optimized in CI, because nobody uses the app there.
+**Nothing is built twice.** On Linux the coverage runs the tests, so they don't run once more before it. Libraries aren't optimized in CI, because nobody uses the app there. Those that the tests wait for are, for example one that reads text in pictures: in one app that took the tests half their time, and the build only seconds more. The slowest tests in the list of nextest lead to them.
 
 **Whatever failed leaves traces.** Pictures, logs or reports are uploaded as artifacts and kept for a week or two.
 
