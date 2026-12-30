@@ -21,8 +21,8 @@ use gpui_kit::component::theme::{Theme, ThemeMode, ThemeSet};
 use gpui_kit::component::{ActiveTheme as _, TitleBar, WindowExt as _, h_flex, v_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyView, App, Bounds, Context, Entity, FocusHandle, Image, ImageFormat, KeyBinding, Pixels, Size, Window, WindowBounds, WindowOptions,
-    div, img, px, size,
+    AnyView, App, Bounds, Context, Entity, FocusHandle, Image, ImageFormat, KeyBinding, Overflow, Pixels, Size, Window, WindowBounds,
+    WindowOptions, div, img, px, size,
 };
 use job_bar::JobBar;
 use note::Note;
@@ -261,7 +261,9 @@ impl Shell {
     fn sidebar(&self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let texts = self.session.read(cx).texts();
         let item = |page: Page, id: &'static str, label: &'static str, icon: IconName| {
-            let item = SidebarMenuItem::new(label).id(id).icon(icon).active(self.page == page);
+            let mut item = SidebarMenuItem::new(label).id(id).icon(icon).active(self.page == page);
+            // The kit clips a row, and with it the ring of the focus around it. The words in it are cut off by themselves.
+            item.style().overflow.x = Some(Overflow::Visible);
             item.on_click(cx.listener(move |this, _, _, cx| this.show(page, cx)))
         };
         let mut pages = SidebarMenu::new().child(item(Page::Files, "page-files", texts.files, IconName::Files));
@@ -269,8 +271,10 @@ impl Shell {
             pages = pages.child(item(Page::Gallery, "page-gallery", texts.parts, IconName::Shapes));
         }
         let settings = SidebarMenu::new().child(item(Page::Settings, "page-settings", texts.settings, IconName::Settings));
-        let settings = settings.render("settings-menu", window, cx).into_any_element();
-        Sidebar::new("sidebar").collapsible(false).w(SIDEBAR).child(pages).footer(v_flex().w_full().gap_2().child(settings))
+        // Not in the list that the kit has between the two, which would cut off the ring at its sides. A few pages needn't scroll.
+        let pages = v_flex().w_full().child(pages.render("pages-menu", window, cx));
+        let settings = v_flex().w_full().child(settings.render("settings-menu", window, cx));
+        Sidebar::<SidebarMenu>::new("sidebar").collapsible(false).w(SIDEBAR).header(pages).footer(settings)
     }
 
     fn page(&self) -> AnyView {
