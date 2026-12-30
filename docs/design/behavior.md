@@ -12,7 +12,7 @@ Everything that can take longer than a moment has four states that can be seen:
 | Failed | what happened and what helps, with a button if there is one |
 
 - The window never waits. Files, network and calculations run beside it.
-- What takes longer than a second can be cancelled. Cancel answers at once with "Stopping" and really stops the work, including programs that were started for it.
+- What takes longer than a second can be canceled. Cancel answers at once with "Stopping" and really stops the work, including programs that were started for it.
 - One job at a time, unless they have nothing to do with each other. What can't be started meanwhile says so.
 - A problem with one file doesn't stop the others. The end then says "Done, but there were 2 problems", and each one stands at its file.
 - Before it starts, a job checks what would make it fail at the end: free space, whether the folder can be written to, whether a tool is there.

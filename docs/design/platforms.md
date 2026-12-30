@@ -41,7 +41,7 @@ A Mac app is a window of its own in SwiftUI, with the same Rust core below it. I
 | Settings at the foot of the sidebar | the Settings scene, Cmd+, |
 | Main button at the lower right | the last item of the toolbar, `.primaryAction`, prominent |
 | Area for files | `ContentUnavailableView`, and `dropDestination` on the whole page |
-| Accent | `AccentColor` in the asset catalog, the color of the icon |
+| Accent | the one of the system, which the user picks there. Only the icon has the app's color |
 | Note with a sign | `Label` with a filled symbol |
 | Job at the foot | a bar with `.bar` as its material; the Dock icon shows the progress, too |
 | Texts | from the core, with a few of its own for capitals and "Show in Finder" |

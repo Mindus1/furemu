@@ -2,33 +2,45 @@
 
 Much of the code is written by AI. That works as long as the rules stand where an agent reads them, and as long as a machine or a person checks what comes out.
 
-## CLAUDE.md and docs/furemu.md
+## Everybody follows what is on GitHub now
 
-Both are read at the beginning of every session, so every line costs attention. They have what an agent would get wrong without them, and nothing else.
+A rule that is copied into five repositories is right in none of them a month later. So the apps have no copy. They lead to `main` of Furēmu, in three ways, because no single one reaches everybody:
 
-| File | Has | Changed |
-|---|---|---|
-| `docs/furemu.md` | what all apps share: which chapter to read when, skills, commands, and the rules that are broken most often | only in Furēmu, then copied |
-| `CLAUDE.md` | what is only true for this app | in the app |
+| Who | How |
+|---|---|
+| Claude Code | `.claude/settings.json` in the app loads [`RULES.md`](../../RULES.md) when a session starts, for everybody who opens the repository |
+| other agents, and people | `AGENTS.md` begins with the command that loads it, and `CONTRIBUTING.md` has the link |
+| whoever has read neither | the step **Follow Furēmu** in the CI of the app compares the app with Furēmu as it is at that moment ([`tools/follows.py`](../../tools/follows.py)) |
 
-`CLAUDE.md` loads the other one with the line `@docs/furemu.md`. The copy lies in the repository because Claude Code loads a file from outside of it only after somebody has allowed that in a terminal, and says nothing if it doesn't. A copy is also there in a worktree and on another computer.
+`RULES.md` says which chapter to load before which work. It is short, because it is read in every session, and Claude Code takes no more than 10,000 characters.
 
-The order of `CLAUDE.md` in the starter:
+The check compares what a script can: workflows, hooks and settings that are the same everywhere, the neutral colors, which titles make a release, and whether `AGENTS.md` leads to the rules. When Furēmu changes one of these, the next pull request in each app is red until it follows:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 - --fix
+```
+
+This is the one thing in CI that isn't pinned. It comes from a repository whose `main` only changes through checked pull requests, and it runs with a token that can only read.
+
+## AGENTS.md
+
+It is read at the beginning of every session, so every line costs attention. It has what an agent would get wrong without it, and nothing else. `CLAUDE.md` is one line, `@AGENTS.md`, for versions of Claude Code that don't look for the other.
+
+The order in the starter:
 
 1. What the app is, in two sentences, and where the spec is.
-2. That it follows Furēmu, and `@docs/furemu.md`.
+2. The command that loads the rules of all apps.
 3. **Rules before everything else**: the promises about files, trust and secrets.
 4. Where things are, as far as the code doesn't show it.
 5. Commands and checks that only this app has.
 6. Where it differs from Furēmu, and why.
 
-- Nothing from `docs/furemu.md` or a chapter stands in it again. Two copies sooner or later say two things.
+- Nothing from `RULES.md` or a chapter stands in it again.
 - Up to about 80 lines. What is longer goes into `docs/` and gets a link.
 - A rule has its reason if that isn't obvious. An agent that knows why also gets the case right that the rule doesn't name.
 - When an agent makes the same mistake twice, the rule is missing or unclear. Fix the file, not only the mistake.
 - What a tool can check isn't a rule for the file but for CI.
-- If other agents than Claude work on it, the file is called `AGENTS.md`. Most of them don't load what stands behind an `@`, so a sentence tells them to read `docs/furemu.md` first. Older versions of Claude Code need a `CLAUDE.md` beside it with one line: `@AGENTS.md`.
-- An app that is older than Furēmu, or no desktop app, has the same copy. Its own guide says which parts don't hold there and what counts instead.
+- An app that is older than Furēmu, or no desktop app, says which parts don't hold there and what counts instead.
 
 ## Skills
 

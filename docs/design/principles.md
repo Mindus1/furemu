@@ -23,7 +23,7 @@ Furēmu (フレーム, "frame") is how my apps look and behave. The name is also
 When two solutions are possible, the one that keeps more of these wins. Earlier ones beat later ones.
 
 1. **The user's work is safe.** Nothing is lost by a click, a crash or a full disk. What can be undone is done at once and offers "Undo". What can't be undone asks first.
-2. **It never waits in silence.** The window answers at once. Slow work runs beside it, says what it does and how far it is, and can be cancelled.
+2. **It never waits in silence.** The window answers at once. Slow work runs beside it, says what it does and how far it is, and can be canceled.
 3. **The content is the colorful part.** The app around it is neutral, with one accent. Whoever looks at the window sees their files, covers or pictures first.
 4. **One obvious next step.** Each page has one main button, and it is the only one with the accent behind it.
 5. **Everybody can use it.** By keyboard alone, with a screen reader, with large text, without motion, in light and dark.

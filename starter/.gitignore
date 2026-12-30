@@ -2,5 +2,6 @@
 /dist/
 # whatever is only for this computer
 /_local/
-.claude/
+.claude/*
+!.claude/settings.json
 .superpowers/

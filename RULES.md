@@ -1,12 +1,18 @@
-# Furēmu
+# Furēmu, the rules of all apps
 
-This app always follows [Furēmu](https://github.com/Mindus1/furemu), version 0.1.0. <!-- x-release-please-version --> That goes for the look, the behavior, the words, the code, the tests, the repository and the releases.
+These are the rules that every app of Mindus shares, as they are now: the look, the behavior, the words, the code, the tests, the repository and the releases. They come from [Furēmu](https://github.com/Mindus1/furemu) and hold for everybody who works on an app, people and agents.
 
-This page is what all its apps have in common, in short. It is copied from Furēmu and never changed here. What is only true for this app stands in its `CLAUDE.md` or `AGENTS.md`, and where the two differ, that one counts.
+- **They change.** Take them from GitHub at the start of each piece of work, never from memory, a copy or a checkout on this computer.
+- What is only true for one app stands in its `AGENTS.md`, and where the two differ, that one counts.
+- A pull request that no longer fits what Furēmu says now fails its check. `follows.py --fix` takes over what a script can, see [Commands](#commands-of-a-desktop-app).
 
 ## Read first
 
-The chapters settle everything. This page has only what goes wrong most often. They are in `../Furemu/docs/` if Furēmu lies beside the main checkout, else [on GitHub](https://github.com/Mindus1/furemu/tree/main/docs). Read the ones that fit before the first change of a kind:
+The chapters settle everything. This page has only what goes wrong most often. Before the first change of a kind, load the ones that fit:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/docs/design/components.md
+```
 
 | Before changing | Read |
 |---|---|
@@ -20,7 +26,7 @@ The chapters settle everything. This page has only what goes wrong most often. T
 | workflows, packages, the repository | `engineering/ci.md`, `engineering/packaging.md`, `engineering/repository.md` |
 | branches, titles, a release | `engineering/workflow.md`, `engineering/versioning.md` |
 
-Need something it has no rule for? Look how `starter/` does it, then decide in its spirit. If another app will need it too, say that it belongs into Furēmu.
+Need something it has no rule for? Look how [`starter/`](https://github.com/Mindus1/furemu/tree/main/starter) does it, then decide in its spirit. If another app will need it too, say that it belongs into Furēmu.
 
 ## Skills
 
@@ -36,7 +42,12 @@ cargo fmt
 ./check.sh            # everything CI checks, before a pull request
 ./check.sh coverage   # how many lines the tests reach
 cargo deny --workspace check   # weaknesses, licenses and origins of the libraries
+
+# What in this app isn't as Furēmu has it now; with `- --fix` at the end, take it over:
+curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 -
 ```
+
+On Windows it is `python` instead of `python3`.
 
 Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh` and, with a Mac app, `mac/build.sh`, each with `<version> <folder>`. The `check` script beside each one tries what it made.
 
@@ -46,7 +57,7 @@ Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh`
 - Small functions, names that say what they mean, decisions apart from input and output. What the app does knows no window, and what differs between systems is in one place.
 - Comments say why. None that repeats the code, no banners, no steps of a plan. Dead code is deleted.
 - A bug is fixed where it comes from, and a test that fails without the fix stays.
-- GPUI: the UI thread never waits (`background_spawn`), a dropped `Task` is cancelled, `render` changes nothing. `gpui-kit` stays on an exact version; read its source instead of guessing.
+- GPUI: the UI thread never waits (`background_spawn`), a dropped `Task` is canceled, `render` changes nothing. `gpui-kit` stays on an exact version; read its source instead of guessing.
 - A file is written under a temporary name, then renamed.
 
 ## Design
@@ -54,7 +65,7 @@ Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh`
 - Title bar and sidebar are one solid frame, the page is a sheet on it. One accent, the color of the icon; everything else is neutral.
 - Colors come from `themes/`, lengths and shared pieces from one file. A page never makes its own.
 - One main button per page. Take the kit's component wherever it has one.
-- What can be undone is done at once and offers "Undo". Slow work says what it does and how far it is, and can be cancelled. An error says what helps, where it happened.
+- What can be undone is done at once and offers "Undo". Slow work says what it does and how far it is, and can be canceled. An error says what helps, where it happened.
 - Everything works by keyboard and with a screen reader. An icon without words has a label and a tooltip.
 - Sentence case, buttons are verbs, plain words. Every text is there in every language; a missing one doesn't compile.
 - After a change, look at the whole page: light and dark, empty and full, the smallest window, the longest language. Then [the checklist](https://github.com/Mindus1/furemu/blob/main/docs/design/checklist.md).
