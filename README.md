@@ -66,11 +66,12 @@ They need Python 3.11 or newer and nothing else, `icons.py` also Chrome or Edge.
 | `tools/icons.py` | makes `app.ico` and the PNG files from the two drawings |
 | `tools/pictures.sh` | takes the pictures in this handbook |
 | `tools/links.py` | checks the links between the documents |
+| `tools/follows.py` | runs in an app and says what there isn't as Furēmu has it now; `--fix` takes it over |
 | `./check.sh` | all checks, and an app made from the starter |
 
 ## Versions of Furēmu
 
-Furēmu follows its own [versioning](docs/engineering/versioning.md). `docs/furemu.md` in an app says which version it follows.
+Furēmu follows its own [versioning](docs/engineering/versioning.md). Apps always follow what is on `main`: their agents load [`RULES.md`](RULES.md) from there when they start, and their CI compares them with it ([`tools/follows.py`](tools/follows.py)). The versions say what changed and since when.
 
 | Title | Means here |
 |---|---|
@@ -79,7 +80,7 @@ Furēmu follows its own [versioning](docs/engineering/versioning.md). `docs/fure
 | `feat!: …` | an app that followed the last version doesn't follow this one until it changes something |
 | `docs: …` | said better, but the same |
 
-An app moves to a newer version when it is being worked on anyway, by going through the [releases](https://github.com/Mindus1/furemu/releases) in between. Then it copies [`starter/docs/furemu.md`](starter/docs/furemu.md) again.
+After a `feat!` the CI of an app can be red until it follows. The [releases](https://github.com/Mindus1/furemu/releases) say what to do.
 
 ## Contributing
 
