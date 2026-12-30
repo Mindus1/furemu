@@ -1,4 +1,4 @@
-//! Counts lines. It stands for the work of a real app: slow, in the background, with progress, and it can be cancelled.
+//! Counts lines. It stands for the work of a real app: slow, in the background, with progress, and it can be canceled.
 
 use super::error::Result;
 use super::monitor::Monitor;

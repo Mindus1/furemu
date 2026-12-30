@@ -71,6 +71,8 @@ printf 'wait 500\nclick label:Settings\nwait 300\nscreenshot settings.png\nquit\
 
 `HINAGATA_HOME` gives it settings of its own, `HINAGATA_FILES` files that are on the list already. The feature is never part of a release.
 
+On Linux the driver clicks and types, but can't take the picture. Another screen that nobody sees does both, so the window doesn't get in anybody's way: `WLR_BACKENDS=headless sway` with `grim` for Wayland, `Xvfb` with ImageMagick's `import` for X11, and `VK_ICD_FILENAMES` with Mesa's `lvp` where there is no graphics card. Look on Linux and on the Mac as well before saying that something is done: what the kit draws there isn't always the same, and a second look finds what was overlooked in the first.
+
 A debug build has the page with all pieces in its sidebar. For the pictures of a README, `cargo build --features driver --config 'profile.dev.package.hinagata.debug-assertions=false'` leaves it out.
 
 ## Coverage

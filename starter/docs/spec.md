@@ -11,7 +11,7 @@ This document says what the app does. Names, structure, wording and algorithms a
 
 ## Counting
 
-- One job runs at a time, in the background, and can be cancelled at any moment. It tells how far it is.
+- One job runs at a time, in the background, and can be canceled at any moment. It tells how far it is.
 - A line ends with a line break. The last one counts without it, too. An empty file has none.
 - A file that can't be read says why, and the others are counted all the same.
 - Files are only read.

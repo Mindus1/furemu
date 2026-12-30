@@ -18,7 +18,7 @@ A public repository that others depend on can also have [OpenSSF Scorecard](http
 
 **Fast first.** Format, scripts and workflows take a minute on the cheapest machine. The rest waits for them, so a forgotten `cargo fmt` doesn't cost half an hour on every system.
 
-**One name to require.** The job "CI passed" sums up all others, and the rules of the branch ask only for it. Jobs can be added, renamed and split without touching the rules. It fails if any job failed or was cancelled, and accepts skipped ones.
+**One name to require.** The job "CI passed" sums up all others, and the rules of the branch ask only for it. Jobs can be added, renamed and split without touching the rules. It fails if any job failed or was canceled, and accepts skipped ones.
 
 **No filter on the trigger of a required check.** With `paths-ignore` a check never starts for a change in the documentation, and the pull request waits for it forever. A step looks at the diff instead, and the expensive jobs are skipped.
 
@@ -30,7 +30,7 @@ A public repository that others depend on can also have [OpenSSF Scorecard](http
 
 **Nothing from outside reaches a shell.** Titles, branch names and descriptions come in through `env`, never through `${{ }}` inside of `run`.
 
-**Everything ends.** Every job has `timeout-minutes`. A newer push to a pull request cancels the older run. A release is never cancelled: `queue: max` lets one wait for the other, and none is dropped.
+**Everything ends.** Every job has `timeout-minutes`. A newer push to a pull request cancels the older run. A release is never canceled: `queue: max` lets one wait for the other, and none is dropped.
 
 **Caches are written on `main` only.** Pull requests read them. If each wrote its own, they would push the good one out. Packages for a release are built without any cache, so nothing from another run gets into them.
 

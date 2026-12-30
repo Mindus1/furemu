@@ -60,7 +60,7 @@ src/
 ## GPUI
 
 - **The UI thread never waits.** No files, processes or network in `render` or in a handler. `cx.background_spawn` does the work, `cx.spawn` brings the result back.
-- **A dropped `Task` is cancelled.** Keep it in a field as long as its work is wanted. Replacing it drops the old one, which is how an outdated search ends. `.detach()` is for what may run to its end alone.
+- **A dropped `Task` is canceled.** Keep it in a field as long as its work is wanted. Replacing it drops the old one, which is how an outdated search ends. `.detach()` is for what may run to its end alone.
 - **`render` only reads.** It changes nothing and starts nothing.
 - State lives in entities. `cx.notify()` after a change, `cx.observe` to be drawn again, `cx.subscribe` to hear about an event.
 - Whatever a job shares with the window is atomic or behind a short lock, and the window looks at it ten times a second.
