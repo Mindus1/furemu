@@ -57,7 +57,7 @@ Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh`
 - Small functions, names that say what they mean, decisions apart from input and output. What the app does knows no window, and what differs between systems is in one place.
 - Comments say why. None that repeats the code, no banners, no steps of a plan. Dead code is deleted.
 - A bug is fixed where it comes from, and a test that fails without the fix stays.
-- GPUI: the UI thread never waits (`background_spawn`), a dropped `Task` is cancelled, `render` changes nothing. `gpui-kit` stays on an exact version; read its source instead of guessing.
+- GPUI: the UI thread never waits (`background_spawn`), a dropped `Task` is canceled, `render` changes nothing. `gpui-kit` stays on an exact version; read its source instead of guessing.
 - A file is written under a temporary name, then renamed.
 
 ## Design
@@ -65,7 +65,7 @@ Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh`
 - Title bar and sidebar are one solid frame, the page is a sheet on it. One accent, the color of the icon; everything else is neutral.
 - Colors come from `themes/`, lengths and shared pieces from one file. A page never makes its own.
 - One main button per page. Take the kit's component wherever it has one.
-- What can be undone is done at once and offers "Undo". Slow work says what it does and how far it is, and can be cancelled. An error says what helps, where it happened.
+- What can be undone is done at once and offers "Undo". Slow work says what it does and how far it is, and can be canceled. An error says what helps, where it happened.
 - Everything works by keyboard and with a screen reader. An icon without words has a label and a tooltip.
 - Sentence case, buttons are verbs, plain words. Every text is there in every language; a missing one doesn't compile.
 - After a change, look at the whole page: light and dark, empty and full, the smallest window, the longest language. Then [the checklist](https://github.com/Mindus1/furemu/blob/main/docs/design/checklist.md).

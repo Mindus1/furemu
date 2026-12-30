@@ -23,7 +23,7 @@ pub const TEXTS: Texts = Texts {
     cancel: "Cancel",
     cancelling: "Stopping",
     done: |count| format!("Done, {} in all", counted(count, "line", "lines", MARK)),
-    cancelled: "Cancelled",
+    cancelled: "Canceled",
     close: "Close",
     quit_title: "Stop and quit?",
     quit_text: "Hinagata is still counting. If you quit now, the result is lost.",

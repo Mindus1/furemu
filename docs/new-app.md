@@ -33,7 +33,7 @@ cargo run
 - [ ] **`docs/spec.md`**: what the app does, in rules that can be checked.
 - [ ] **`AGENTS.md`**: the first sentence and the three promises, in the words of this app. How it leads to the current rules stays as it is.
 - [ ] **`README.md`**, **`SECURITY.md`**, the comments in the `.desktop` file.
-- [ ] **The work**: `src/core/lines.rs` is an example. Replace it, and keep how it reports its progress and is cancelled.
+- [ ] **The work**: `src/core/lines.rs` is an example. Replace it, and keep how it reports its progress and is canceled.
 - [ ] **The pages** in `src/window/`. Keep `parts.rs`, `note.rs`, `session.rs`, `job_bar.rs`, `settings.rs` and `gallery.rs`.
 - [ ] **Languages** in `src/texts/`, `windows/*.iss` and the `.desktop` file.
 - [ ] A private app: no `LICENSE`, and in `Cargo.toml` no `license`.

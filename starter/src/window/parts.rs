@@ -143,7 +143,9 @@ pub fn card(cx: &App) -> Div {
 /// Rows below each other with a line between two of them.
 pub fn rows(rows: impl IntoIterator<Item = Div>, cx: &App) -> Div {
     let line = cx.theme().border;
-    let row = |(index, row): (usize, Div)| row.px_4().py_3().when(index > 0, |this| this.border_t_1().border_color(line));
+    // With an ID each. Two rows that say the same would be one to a screen reader, and debug builds end there.
+    let row =
+        |(index, row): (usize, Div)| row.id(("row", index)).px_4().py_3().when(index > 0, |this| this.border_t_1().border_color(line));
     card(cx).children(rows.into_iter().enumerate().map(row))
 }
 
