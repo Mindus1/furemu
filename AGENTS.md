@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Furēmu is the design system and the engineering handbook of Mindus' apps, with a starter app that follows both. `README.md` has the map.
+Furēmu is the design system and the engineering handbook of Ferrichrome's apps, with a starter app that follows both. `README.md` has the map.
 
 ## What is where
 

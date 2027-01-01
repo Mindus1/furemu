@@ -1,6 +1,6 @@
 # Decisions
 
-Furēmu was put together in December 2026 from what four apps do: [Cartlift](https://github.com/Mindus1/cartlift), [Tapedeck](https://github.com/Mindus1/tapedeck) and two desktop apps that aren't public. This page says what came from where, and how it was decided where they differ.
+Furēmu was put together in December 2026 from what four apps do: [Cartlift](https://github.com/ferrichrome/cartlift), [Tapedeck](https://github.com/ferrichrome/tapedeck) and two desktop apps that aren't public. This page says what came from where, and how it was decided where they differ.
 
 ## Where things come from
 
