@@ -19,7 +19,7 @@ python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of vid
 
 That gives an app with a window, settings, two languages, light and dark, tests, CI, releases and installers, in one color. [A new app](docs/new-app.md) has all steps, up to the settings on GitHub.
 
-The starter is made for my own apps. To use it for yours, first replace `Mindus1`, `io.github.mindus1` and the name in `LICENSE` with your own.
+The starter is made for my own apps. To use it for yours, first replace `ferrichrome`, `io.github.ferrichrome` and the name in `LICENSE` with your own.
 
 ## Design
 
@@ -80,7 +80,7 @@ Furēmu follows its own [versioning](docs/engineering/versioning.md). Apps alway
 | `feat!: …` | an app that followed the last version doesn't follow this one until it changes something |
 | `docs: …` | said better, but the same |
 
-After a `feat!` the CI of an app can be red until it follows. The [releases](https://github.com/Mindus1/furemu/releases) say what to do.
+After a `feat!` the CI of an app can be red until it follows. The [releases](https://github.com/ferrichrome/furemu/releases) say what to do.
 
 ## Contributing
 

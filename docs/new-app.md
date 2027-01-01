@@ -43,8 +43,8 @@ cargo run
 First the repository, still empty, with the settings that the [workflow](engineering/workflow.md#settings-of-the-repository) relies on. Without them the first run couldn't open the pull request for the release.
 
 ```sh
-gh repo create Mindus1/kirinuki --private --source .
-repo=repos/Mindus1/kirinuki
+gh repo create ferrichrome/kirinuki --private --source .
+repo=repos/ferrichrome/kirinuki
 gh api -X PATCH $repo -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
   -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK \
   -F allow_update_branch=true -F delete_branch_on_merge=true
@@ -74,7 +74,7 @@ echo '{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_s
   gh api -X PATCH $repo --input -
 ```
 
-A private repository becomes public with `gh repo edit Mindus1/kirinuki --visibility public --accept-visibility-change-consequences`. Before that, look for private names, paths and keys in all of its history, in its pull requests and in the logs of its workflows, because all of them become public, too.
+A private repository becomes public with `gh repo edit ferrichrome/kirinuki --visibility public --accept-visibility-change-consequences`. Before that, look for private names, paths and keys in all of its history, in its pull requests and in the logs of its workflows, because all of them become public, too.
 
 - [ ] Open a pull request with a wrong title and see that it is refused. Then give it a right one and merge it.
 - [ ] See that Release Please has opened **chore(main): release 0.1.0**.

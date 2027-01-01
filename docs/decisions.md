@@ -49,6 +49,12 @@ The shared pieces could be a crate that all apps use. For now they are code that
 
 What speaks for a crate: with copies, a fix has to be made in each app. Once three apps use the starter's `parts.rs` nearly unchanged, that is the time to make one.
 
+## At `ferrichrome`, no longer at a personal account
+
+Furēmu moved to the organization `ferrichrome` in January 2027. Links, commands and IDs name the owner, so all of them changed. GitHub leads from the old address to the new one only until the old account has a repository of that name again, so nothing relies on that.
+
+The check of an app fails until its links lead to the new address. An app that is out already keeps its AppId. If that has to change, its setup [takes over the old entry](engineering/packaging.md#windows).
+
 ## Moving an older app to this
 
 An app follows when it is being worked on anyway.

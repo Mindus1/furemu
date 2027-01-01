@@ -37,7 +37,7 @@ check.sh                    everything CI checks
 | The app | a word that says something about it, with its diacritics | Furēmu |
 | Repository, crate, command | lowercase, ASCII | `furemu` |
 | Program file | capitalized, ASCII | `Furemu.exe` |
-| ID, everywhere the same | `io.github.mindus1.<name>` | `io.github.mindus1.furemu` |
+| ID, everywhere the same | `io.github.ferrichrome.<name>` | `io.github.ferrichrome.furemu` |
 | Folder for settings | `%APPDATA%\Furemu`, `~/.config/furemu` | |
 | Packages | `<App>-v<version>-<system>-<processor>` | `Furemu-v1.2.0-linux-x64.AppImage` |
 

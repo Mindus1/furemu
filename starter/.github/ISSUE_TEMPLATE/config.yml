@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/Mindus1/hinagata/security/advisories/new
+    url: https://github.com/ferrichrome/hinagata/security/advisories/new
     about: Please report it privately, not as an issue (see SECURITY.md).

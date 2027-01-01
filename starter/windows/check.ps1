@@ -23,7 +23,7 @@ function Invoke-Silently([string]$File) {
 
 $installed = "$env:LOCALAPPDATA\Programs\Hinagata"
 $shortcut = "$([Environment]::GetFolderPath('Programs'))\Hinagata.lnk"
-$entry = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\io.github.mindus1.hinagata_is1'
+$entry = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\io.github.ferrichrome.hinagata_is1'
 if ((Test-Path $installed) -or (Test-Path $entry)) { throw 'Hinagata is installed here already. This check would remove it.' }
 
 $setup = (Get-Item "$Folder\*-setup.exe").FullName

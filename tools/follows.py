@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compares an app with Furemu as it is on GitHub right now. In the folder of the app:
 
-    curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 -
-    curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 - --fix
+    curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py | python3 -
+    curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py | python3 - --fix
 
 `--fix` takes over what differs. This is only what a script can compare; RULES.md has the rest. It reads nothing but the
 app and Furemu, and changes nothing without `--fix`. Plain ASCII, because Windows reads a script from a pipe in its own way.
@@ -14,8 +14,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-CURRENT = os.environ.get("FUREMU", "https://raw.githubusercontent.com/Mindus1/furemu/main")
-RULES = "https://raw.githubusercontent.com/Mindus1/furemu/main/RULES.md"
+CURRENT = os.environ.get("FUREMU", "https://raw.githubusercontent.com/ferrichrome/furemu/main")
+RULES = "https://raw.githubusercontent.com/ferrichrome/furemu/main/RULES.md"
 # The same in every app, and the same in every desktop app.
 SAME = [".claude/settings.json", ".github/workflows/pull-request.yml"]
 SAME_ON_DESKTOPS = [".githooks/pre-push", ".github/dependabot.yml", ".github/version.sh", "rustfmt.toml"]
@@ -93,7 +93,7 @@ def main():
     for sentence in by_hand:
         print(sentence)
     if by_hand or (fixable and not fix):
-        print("That isn't what Furemu says now. The rules: https://github.com/Mindus1/furemu/blob/main/RULES.md")
+        print("That isn't what Furemu says now. The rules: https://github.com/ferrichrome/furemu/blob/main/RULES.md")
         if fixable and not fix:
             print(f"Take over what a script can: curl -fsSL {RULES.replace('RULES.md', 'tools/follows.py')} | python3 - --fix")
         sys.exit(1)
