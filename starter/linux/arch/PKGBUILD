@@ -4,7 +4,7 @@ pkgver=@VERSION@
 pkgrel=1
 pkgdesc='Counts the lines of files'
 arch=(x86_64)
-url=https://github.com/Mindus1/hinagata
+url=https://github.com/ferrichrome/hinagata
 license=(MIT)
 # Wayland, Vulkan and the portal are only looked for while it runs, so namcap doesn't see them.
 depends=(fontconfig glibc hicolor-icon-theme libgcc libxcb libxkbcommon libxkbcommon-x11 vulkan-driver vulkan-icd-loader wayland
@@ -28,7 +28,7 @@ build() {
 
 package() {
   cd "$pkgname-$pkgver"
-  local id=io.github.mindus1.hinagata
+  local id=io.github.ferrichrome.hinagata
   install -Dm755 target/release/Hinagata "$pkgdir/usr/bin/hinagata"
   install -Dm644 "linux/$id.desktop" -t "$pkgdir/usr/share/applications/"
   sed -i 's/^Exec=.*/Exec=hinagata/' "$pkgdir/usr/share/applications/$id.desktop"

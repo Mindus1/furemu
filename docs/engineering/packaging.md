@@ -24,6 +24,7 @@ Each script takes a version and a folder: `windows/build.sh 1.2.0 dist`. Without
 - Removing it leaves settings and everything the user put there. It asks to close the app if that is running.
 - It isn't signed, and Windows may warn. The README says so. A certificate costs money every year; it is worth it once strangers install the app.
 - The AppId never changes. It is how Windows knows that a newer version belongs to the same app.
+- If the AppId of an app that is out has to change after all, the setup takes over the old entry, or Windows lists the app twice, and removing the old one takes the files of the new one along. Before it copies anything (`CurStepChanged`, `ssInstall`), it looks for `<old AppId>_is1` among the installed apps of the user. If its `InstallLocation` is the folder that the setup installs into, it deletes `unins000.exe`, `unins000.dat` and that entry. `windows/check.ps1` then makes such an entry before it installs, and fails if it is still there afterwards.
 
 ## Linux
 

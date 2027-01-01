@@ -1,6 +1,6 @@
 # Furēmu, the rules of all apps
 
-These are the rules that every app of Mindus shares, as they are now: the look, the behavior, the words, the code, the tests, the repository and the releases. They come from [Furēmu](https://github.com/Mindus1/furemu) and hold for everybody who works on an app, people and agents.
+These are the rules that every app of Mindus shares, as they are now: the look, the behavior, the words, the code, the tests, the repository and the releases. They come from [Furēmu](https://github.com/ferrichrome/furemu) and hold for everybody who works on an app, people and agents.
 
 - **They change.** Take them from GitHub at the start of each piece of work, never from memory, a copy or a checkout on this computer.
 - What is only true for one app stands in its `AGENTS.md`, and where the two differ, that one counts.
@@ -11,7 +11,7 @@ These are the rules that every app of Mindus shares, as they are now: the look, 
 The chapters settle everything. This page has only what goes wrong most often. Before the first change of a kind, load the ones that fit:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/docs/design/components.md
+curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/docs/design/components.md
 ```
 
 | Before changing | Read |
@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/docs/design/com
 | workflows, packages, the repository | `engineering/ci.md`, `engineering/packaging.md`, `engineering/repository.md` |
 | branches, titles, a release | `engineering/workflow.md`, `engineering/versioning.md` |
 
-Need something it has no rule for? Look how [`starter/`](https://github.com/Mindus1/furemu/tree/main/starter) does it, then decide in its spirit. If another app will need it too, say that it belongs into Furēmu.
+Need something it has no rule for? Look how [`starter/`](https://github.com/ferrichrome/furemu/tree/main/starter) does it, then decide in its spirit. If another app will need it too, say that it belongs into Furēmu.
 
 ## Skills
 
@@ -44,7 +44,7 @@ cargo fmt
 cargo deny --workspace check   # weaknesses, licenses and origins of the libraries
 
 # What in this app isn't as Furēmu has it now; with `- --fix` at the end, take it over:
-curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 -
+curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py | python3 -
 ```
 
 On Windows it is `python` instead of `python3`.
@@ -68,7 +68,7 @@ Packages: `windows/build.sh`, `linux/build.sh` (AppImage), `linux/arch/build.sh`
 - What can be undone is done at once and offers "Undo". Slow work says what it does and how far it is, and can be canceled. An error says what helps, where it happened.
 - Everything works by keyboard and with a screen reader. An icon without words has a label and a tooltip.
 - Sentence case, buttons are verbs, plain words. Every text is there in every language; a missing one doesn't compile.
-- After a change, look at the whole page: light and dark, empty and full, the smallest window, the longest language. Then [the checklist](https://github.com/Mindus1/furemu/blob/main/docs/design/checklist.md).
+- After a change, look at the whole page: light and dark, empty and full, the smallest window, the longest language. Then [the checklist](https://github.com/ferrichrome/furemu/blob/main/docs/design/checklist.md).
 
 ## Branches and releases
 

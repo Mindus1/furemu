@@ -6,7 +6,7 @@ Hinagata counts the lines of files. It runs on Windows and Linux, in English and
 
 ## Install
 
-The files are in the [releases](https://github.com/Mindus1/hinagata/releases/latest).
+The files are in the [releases](https://github.com/ferrichrome/hinagata/releases/latest).
 
 | System | File | |
 |---|---|---|

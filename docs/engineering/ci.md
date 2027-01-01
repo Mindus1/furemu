@@ -86,5 +86,5 @@ Because the release is a draft until the end, nobody ever sees one that is half 
 Anybody can check a file:
 
 ```sh
-gh attestation verify Hinagata-v1.2.0-linux-x64.AppImage --repo Mindus1/hinagata
+gh attestation verify Hinagata-v1.2.0-linux-x64.AppImage --repo ferrichrome/hinagata
 ```

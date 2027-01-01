@@ -1,6 +1,6 @@
 # Contributing
 
-- **Something doesn't work, or you have an idea:** [open an issue](https://github.com/Mindus1/hinagata/issues/new/choose).
+- **Something doesn't work, or you have an idea:** [open an issue](https://github.com/ferrichrome/hinagata/issues/new/choose).
 - **A security problem:** report it privately, see [SECURITY.md](SECURITY.md).
 - **A larger change:** open an issue first, so the direction is clear before you put work into it.
 
@@ -18,7 +18,7 @@ sudo apt install build-essential pkg-config libfontconfig-dev libfreetype-dev li
 git config core.hooksPath .githooks
 ```
 
-Hinagata follows [Furēmu](https://github.com/Mindus1/furemu), the design system and handbook it shares with its siblings, as it is on GitHub now. [Its rules in short](https://github.com/Mindus1/furemu/blob/main/RULES.md) are worth reading first, for people and for agents. A check in every pull request compares the two and says how to take over what has changed.
+Hinagata follows [Furēmu](https://github.com/ferrichrome/furemu), the design system and handbook it shares with its siblings, as it is on GitHub now. [Its rules in short](https://github.com/ferrichrome/furemu/blob/main/RULES.md) are worth reading first, for people and for agents. A check in every pull request compares the two and says how to take over what has changed.
 
 ## Pull requests
 

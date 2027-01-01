@@ -5,7 +5,7 @@ version = "0.0.0"
 edition = "2024"
 description = "Counts the lines of files"
 license = "MIT"
-repository = "https://github.com/Mindus1/hinagata"
+repository = "https://github.com/ferrichrome/hinagata"
 publish = false
 
 [[bin]]

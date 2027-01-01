@@ -6,7 +6,7 @@ version=$1
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
 cd "$(dirname "$0")/.."
-id=io.github.mindus1.hinagata
+id=io.github.ferrichrome.hinagata
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 

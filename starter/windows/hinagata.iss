@@ -1,11 +1,11 @@
 ; The installer for Windows. windows/build.sh says the version and where the result goes.
 
 [Setup]
-AppId=io.github.mindus1.hinagata
+AppId=io.github.ferrichrome.hinagata
 AppName=Hinagata
 AppVersion={#Version}
-AppPublisher=Mindus1
-AppPublisherURL=https://github.com/Mindus1/hinagata
+AppPublisher=ferrichrome
+AppPublisherURL=https://github.com/ferrichrome/hinagata
 UninstallDisplayName=Hinagata
 UninstallDisplayIcon={app}\Hinagata.exe
 OutputBaseFilename=Hinagata-v{#Version}-windows-x64-setup

@@ -17,7 +17,7 @@ A rule that is copied into five repositories is right in none of them a month la
 The check compares what a script can: workflows, hooks and settings that are the same everywhere, the neutral colors, which titles make a release, and whether `AGENTS.md` leads to the rules. When Furēmu changes one of these, the next pull request in each app is red until it follows:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Mindus1/furemu/main/tools/follows.py | python3 - --fix
+curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py | python3 - --fix
 ```
 
 This is the one thing in CI that isn't pinned. It comes from a repository whose `main` only changes through checked pull requests, and it runs with a token that can only read.
