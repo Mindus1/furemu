@@ -2,7 +2,7 @@
 
 # Furēmu
 
-Furēmu (フレーム, "frame") is how my apps look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one.
+Furēmu (フレーム, "frame") is how the apps of Ferrichrome look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/files-dark.png">
@@ -19,7 +19,7 @@ python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of vid
 
 That gives an app with a window, settings, two languages, light and dark, tests, CI, releases and installers, in one color. [A new app](docs/new-app.md) has all steps, up to the settings on GitHub.
 
-The starter is made for my own apps. To use it for yours, first replace `ferrichrome`, `io.github.ferrichrome` and the name in `LICENSE` with your own.
+The starter is made for Ferrichrome's own apps. To use it for yours, first replace `ferrichrome`, `io.github.ferrichrome` and the name in `LICENSE` with your own.
 
 ## Design
 

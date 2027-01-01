@@ -1,6 +1,6 @@
 # Contributing
 
-A rule that is wrong, unclear or missing is worth an [issue](https://github.com/ferrichrome/furemu/issues/new). For a larger change, open one first: Furēmu describes how my own apps are made, so not every good idea fits.
+A rule that is wrong, unclear or missing is worth an [issue](https://github.com/ferrichrome/furemu/issues/new). For a larger change, open one first: Furēmu describes how Ferrichrome's own apps are made, so not every good idea fits.
 
 ## Pull requests
 

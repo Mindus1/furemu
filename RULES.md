@@ -1,6 +1,6 @@
 # Furēmu, the rules of all apps
 
-These are the rules that every app of Mindus shares, as they are now: the look, the behavior, the words, the code, the tests, the repository and the releases. They come from [Furēmu](https://github.com/ferrichrome/furemu) and hold for everybody who works on an app, people and agents.
+These are the rules that every app of Ferrichrome shares, as they are now: the look, the behavior, the words, the code, the tests, the repository and the releases. They come from [Furēmu](https://github.com/ferrichrome/furemu) and hold for everybody who works on an app, people and agents.
 
 - **They change.** Take them from GitHub at the start of each piece of work, never from memory, a copy or a checkout on this computer.
 - What is only true for one app stands in its `AGENTS.md`, and where the two differ, that one counts.
