@@ -2,14 +2,14 @@
 
 # Furēmu
 
-Furēmu (フレーム, "frame") is how my apps look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one.
+Furēmu (フレーム, "frame") is how the apps of Ferrichrome look, behave and are built: a handbook for the design, a handbook for the repository, and a small app that follows both and is the beginning of every new one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/files-dark.png">
   <img src="docs/images/done-light.png" width="800" alt="The starter: a sidebar in the color of the title bar, and a page with three files that lies on it like a sheet">
 </picture>
 
-[Cartlift](https://github.com/Mindus1/cartlift), [Tapedeck](https://github.com/Mindus1/tapedeck) and two apps that aren't public came first. What was good in them is here, so the next app begins where they are now and looks like one of the family.
+[Cartlift](https://github.com/ferrichrome/cartlift), [Tapedeck](https://github.com/ferrichrome/tapedeck) and two apps that aren't public came first. What was good in them is here, so the next app begins where they are now and looks like one of the family.
 
 ## Start a new app
 
@@ -19,7 +19,7 @@ python tools/new-app.py Kirinuki '#B83280' ../Kirinuki 'Cuts pictures out of vid
 
 That gives an app with a window, settings, two languages, light and dark, tests, CI, releases and installers, in one color. [A new app](docs/new-app.md) has all steps, up to the settings on GitHub.
 
-The starter is made for my own apps. To use it for yours, first replace `ferrichrome`, `io.github.ferrichrome` and the name in `LICENSE` with your own.
+The starter is made for Ferrichrome's own apps. To use it for yours, first replace `ferrichrome`, `io.github.ferrichrome` and the name in `LICENSE` with your own.
 
 ## Design
 

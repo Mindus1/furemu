@@ -2,7 +2,7 @@
 
 Hinagata is a desktop app for Windows and Linux that counts the lines of files. It is written in Rust with GPUI Kit. What it does is in `docs/spec.md`; read it first.
 
-**Before anything else, read the rules that all of Mindus' apps share, as they are now:**
+**Before anything else, read the rules that all of Ferrichrome's apps share, as they are now:**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ferrichrome/furemu/main/RULES.md

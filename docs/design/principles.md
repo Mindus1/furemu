@@ -1,6 +1,6 @@
 # Principles
 
-Furēmu (フレーム, "frame") is how my apps look and behave. The name is also its first rule: title bar and sidebar are one solid frame, and the page is a sheet that lies on it.
+Furēmu (フレーム, "frame") is how the apps of Ferrichrome look and behave. The name is also its first rule: title bar and sidebar are one solid frame, and the page is a sheet that lies on it.
 
 ```text
 ┌──────────────────────────────────────────────┐
