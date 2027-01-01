@@ -9,7 +9,7 @@ Furēmu (フレーム, "frame") is how my apps look, behave and are built: a han
   <img src="docs/images/done-light.png" width="800" alt="The starter: a sidebar in the color of the title bar, and a page with three files that lies on it like a sheet">
 </picture>
 
-[Cartlift](https://github.com/Mindus1/cartlift), [Tapedeck](https://github.com/Mindus1/tapedeck) and two apps that aren't public came first. What was good in them is here, so the next app begins where they are now and looks like one of the family.
+[Cartlift](https://github.com/ferrichrome/cartlift), [Tapedeck](https://github.com/ferrichrome/tapedeck) and two apps that aren't public came first. What was good in them is here, so the next app begins where they are now and looks like one of the family.
 
 ## Start a new app
 
