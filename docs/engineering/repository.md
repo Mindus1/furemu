@@ -79,7 +79,7 @@ Badges only for what somebody decides by: CI, license, systems.
 
 ## License
 
-MIT, unless a dependency asks for something else. The year is the one of the first commit, the name is "Mindus and the Ferrichrome contributors". A private repository has no license file, which means that all rights are reserved.
+MIT, unless a dependency asks for something else. The year is the one of the first commit, the name is "Tovaorin and the Ferrichrome contributors". A private repository has no license file, which means that all rights are reserved.
 
 ## What doesn't belong in Git
 
