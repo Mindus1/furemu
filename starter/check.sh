@@ -26,7 +26,9 @@ case ${1:-all} in
     cargo fmt --check
     # The design system and handbook of all apps, as it is now. On Windows python3 can be a placeholder that only opens the store.
     for python in python3 python; do "$python" -c "" 2> /dev/null && break; done
-    if follows=$(curl -fsSL --max-time 20 https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py); then
+    # Furēmu's own check says with FUREMU where its checkout is, or a stricter script could never be merged.
+    if follows=$(cat "${FUREMU:-}/tools/follows.py" 2> /dev/null ||
+      curl -fsSL --max-time 20 https://raw.githubusercontent.com/ferrichrome/furemu/main/tools/follows.py); then
       "$python" - <<< "$follows"
     else
       echo "Furēmu can't be reached, so nobody compared the app with it."
