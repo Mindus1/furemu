@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/ferrichrome/furemu/compare/v0.1.0...v0.2.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* Furēmu and the IDs of its apps are at ferrichrome ([#16](https://github.com/ferrichrome/furemu/issues/16))
+
+### Added
+
+* Furēmu and the IDs of its apps are at ferrichrome ([#16](https://github.com/ferrichrome/furemu/issues/16)) ([f05530a](https://github.com/ferrichrome/furemu/commit/f05530a53e8d8e0bc4cb84cdca833894298d2cc5))
+
 ## 0.1.0 (2026-12-30)
 
 
