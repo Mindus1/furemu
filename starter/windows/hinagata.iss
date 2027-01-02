@@ -4,7 +4,7 @@
 AppId=io.github.ferrichrome.hinagata
 AppName=Hinagata
 AppVersion={#Version}
-AppPublisher=ferrichrome
+AppPublisher=Ferrichrome
 AppPublisherURL=https://github.com/ferrichrome/hinagata
 UninstallDisplayName=Hinagata
 UninstallDisplayIcon={app}\Hinagata.exe
